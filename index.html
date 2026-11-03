@@ -238,6 +238,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:1.1rem}
 @keyframes rules{from{--rule-w:0%}to{--rule-w:100%}}
 .hero::after{content:"";position:absolute;top:0;bottom:0;left:max(16px,calc((100vw - 1160px)/2 + 16px));width:0;border-left:3px double var(--margin);opacity:.35;pointer-events:none;transform-origin:top}
 .js .hero::after{animation:marginDraw 1.4s var(--ease) .2s both}
+@media (max-width:760px){.hero::after{left:6px}}
 @keyframes marginDraw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .hero .wrap{position:relative;z-index:1}
 h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}

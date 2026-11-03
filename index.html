@@ -12,7 +12,8 @@
 <meta property="og:title" content="Husein Ghadiali | Data, Software & Websites for MIDC Businesses">
 <meta property="og:description" content="Data analysis, reports, automation and websites for manufacturers in Bhosari MIDC and Pimpri-Chinchwad.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#14223A">
+<meta name="theme-color" content="#F2F5F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18231F" media="(prefers-color-scheme: dark)">
 <style>
 /* Layout: the page is a ledger. Each section is an entry with its label in a red-ruled margin column; the hero holds a live "invoice check" slip. */
 :root{
@@ -33,11 +34,11 @@
   --s-1:.8125rem; --s0:1.0625rem; --s1:1.25rem; --s2:1.6rem; --s3:clamp(1.9rem,3.6vw,2.6rem); --s4:clamp(2.6rem,6.4vw,4.6rem);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#0E1716; --sheet:#152220; --ink:#E4EDE8; --muted:#9AAEA6; --rule:#22342F; --rule-strong:#354C45;
-  --margin:#E0715F; --pen:#8AACF3; --on-pen:#0E1716; --ok:#63C891; --ok-bg:#163428; --bad:#F08A7B; --bad-bg:#3A1E1A; --pen-bg:#1B2842; color-scheme:dark}}
+  --paper:#18231F; --sheet:#21302B; --ink:#ECF2EE; --muted:#AFC1B9; --rule:#2F433C; --rule-strong:#476159;
+  --margin:#E8806E; --pen:#9AB8F6; --on-pen:#101A17; --ok:#63C891; --ok-bg:#1D3F31; --bad:#F08A7B; --bad-bg:#45261F; --pen-bg:#23324F; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --paper:#0E1716; --sheet:#152220; --ink:#E4EDE8; --muted:#9AAEA6; --rule:#22342F; --rule-strong:#354C45;
-  --margin:#E0715F; --pen:#8AACF3; --on-pen:#0E1716; --ok:#63C891; --ok-bg:#163428; --bad:#F08A7B; --bad-bg:#3A1E1A; --pen-bg:#1B2842; color-scheme:dark}
+  --paper:#18231F; --sheet:#21302B; --ink:#ECF2EE; --muted:#AFC1B9; --rule:#2F433C; --rule-strong:#476159;
+  --margin:#E8806E; --pen:#9AB8F6; --on-pen:#101A17; --ok:#63C891; --ok-bg:#1D3F31; --bad:#F08A7B; --bad-bg:#45261F; --pen-bg:#23324F; color-scheme:dark}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:5rem}
@@ -218,8 +219,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:1.1rem}
 <style>
 /* ===== Motion layer: ink, stamps and paper. Everything degrades to the static ledger without JS or with reduced motion. ===== */
 :root{--ease:cubic-bezier(.22,1,.36,1);--ink-glow:rgba(29,77,166,.18);--tape:#FBFAF4;--wa:#DCF3E3;--wa-ink:#123F2A}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink-glow:rgba(138,172,243,.18);--tape:#1A2826;--wa:#173A2A;--wa-ink:#D8F2E2}}
-:root[data-theme="dark"]{--ink-glow:rgba(138,172,243,.18);--tape:#1A2826;--wa:#173A2A;--wa-ink:#D8F2E2}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink-glow:rgba(138,172,243,.18);--tape:#24332E;--wa:#173A2A;--wa-ink:#D8F2E2}}
+:root[data-theme="dark"]{--ink-glow:rgba(138,172,243,.18);--tape:#24332E;--wa:#173A2A;--wa-ink:#D8F2E2}
 
 /* reading progress: the red margin line fills as you go */
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--margin);transform-origin:0 50%;transform:scaleX(var(--p,0))}
@@ -327,22 +328,30 @@ h1.go+.ink-line path,.go-line path{stroke-dashoffset:0}
 .fixline.in{opacity:1;transform:none}
 .no-js .fixline,html:not(.js) .fixline{opacity:1;transform:none}
 
-/* scroll story: desk -> ledger -> report -> action */
-.story{height:340vh;position:relative}
-.story-sticky{position:sticky;top:4.75rem;height:calc(100vh - 6rem);min-height:30rem;display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:2rem;align-items:center}
-.story-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1.1rem;counter-reset:ss}
-.story-steps li{counter-increment:ss;display:grid;grid-template-columns:2rem 1fr;gap:.6rem;opacity:.38;transition:opacity .4s,transform .4s var(--ease)}
+/* story: desk -> ledger -> report -> action -> revenue, as a self-playing loop */
+.story{position:relative}
+.story-sticky{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:2rem;align-items:center;height:clamp(26rem,62vh,34rem)}
+.story-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem}
+.story-steps li{display:grid;grid-template-columns:2rem 1fr;gap:.6rem;opacity:.42;transition:opacity .4s,transform .4s var(--ease),background .3s;cursor:pointer;padding:.45rem .6rem;margin-left:-.6rem;border-radius:4px}
+.story-steps li:hover{opacity:.8;background:var(--pen-bg)}
+.story-steps li:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
 .story-steps li::before{content:attr(data-n);font-family:var(--f-mono);font-size:.78rem;color:var(--margin);padding-top:.3rem}
 .story-steps li.on{opacity:1;transform:translateX(6px)}
 .story-steps b{display:block;font-family:var(--f-display);font-size:var(--s1);font-weight:700;font-stretch:85%}
 .story-steps span{color:var(--muted);font-size:.95rem;line-height:1.4}
-.story-canvas{position:relative;height:100%;min-height:22rem;background:var(--sheet);border:1px solid var(--rule-strong);border-radius:4px;overflow:hidden}
-.story-canvas canvas{position:absolute;inset:0;width:100%;height:100%}
-.story-note{position:absolute;left:1rem;bottom:.7rem;font-family:var(--f-mono);font-size:.7rem;color:var(--muted)}
-.story-bar{position:absolute;left:0;top:0;height:3px;background:var(--pen);transform-origin:0;transform:scaleX(var(--sp,0))}
-@media (max-width:760px){.story{height:300vh}.story-sticky{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:1rem;top:4rem;height:calc(100vh - 5rem)}
-  .story-steps{display:block;min-height:4.6rem}.story-steps li{display:none}.story-steps li.on{display:grid;transform:none}}
-@media (prefers-reduced-motion: reduce){.story{height:auto}.story-sticky{position:relative;top:0;height:34rem}}
+/* the illustration is a white sheet in both themes, like a lit page on a dark desk */
+.story-canvas{position:relative;height:100%;min-height:22rem;background:#FFFFFF;border:1px solid #AFC3B6;border-radius:4px;overflow:hidden;box-shadow:0 18px 40px -26px rgba(20,34,58,.45);color-scheme:light}
+.story-canvas canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .45s ease}
+.story-note{position:absolute;left:1rem;bottom:.7rem;font-family:var(--f-mono);font-size:.7rem;color:#55655F}
+.story-bar{position:absolute;left:0;top:0;height:3px;background:#1D4DA6;transform-origin:0;transform:scaleX(var(--sp,0))}
+.story-dots{display:none}
+@media (max-width:760px){.story-sticky{grid-template-columns:1fr;grid-template-rows:auto auto auto;gap:.9rem;height:auto}
+  .story-canvas{height:24rem;min-height:0}
+  .story-steps{display:block;min-height:4.8rem}.story-steps li{display:none;margin-left:0}.story-steps li.on{display:grid;transform:none}
+  .story-dots{display:flex;gap:.6rem;justify-content:center}
+  .story-dots button{width:.7rem;height:.7rem;border-radius:50%;border:1px solid var(--rule-strong);background:transparent;padding:0;cursor:pointer}
+  .story-dots button.on{background:var(--pen);border-color:var(--pen)}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .story-canvas{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 24px 60px -24px rgba(0,0,0,.8)}}
 
 /* services: numbered, line icons draw themselves, ink rule on hover */
 .svc{counter-reset:sv}
@@ -416,8 +425,8 @@ form .btn.sent{animation:press .5s var(--ease)}
 /* shop floor video, ruled like a ledger page */
 .floor{margin:0;display:flex;flex-direction:column;gap:.8rem}
 .floor video{display:block;width:100%;aspect-ratio:16/7;object-fit:cover;background:var(--paper);border:1px solid var(--rule-strong);border-radius:4px;box-shadow:0 18px 40px -26px rgba(20,34,58,.4)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .floor video{filter:invert(.92) hue-rotate(180deg) saturate(1.2)}}
-:root[data-theme="dark"] .floor video{filter:invert(.92) hue-rotate(180deg) saturate(1.2)}
+.floor video{background:#F2F5F1;border-color:#AFC3B6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .floor video{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 24px 60px -24px rgba(0,0,0,.8)}}
 .floor figcaption{display:flex;flex-direction:column;gap:.25rem;font-size:var(--s1);line-height:1.45;max-width:62ch}
 .floor small{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);letter-spacing:.04em}
 @media (max-width:640px){.floor video{aspect-ratio:4/3}}
@@ -600,13 +609,14 @@ form .btn.sent{animation:press .5s var(--ease)}
       <div class="story" id="story-run">
         <div class="story-sticky">
           <ol class="story-steps" id="story-steps">
-            <li class="on" data-n="01"><div><b data-i18n="story.t1">Scattered</b><span data-i18n="story.s1">Challans, bills and Excel sheets spread across the desk.</span></div></li>
-            <li data-n="02"><div><b data-i18n="story.t2">Matched</b><span data-i18n="story.s2">Cleaned up and lined up in one ledger.</span></div></li>
-            <li data-n="03"><div><b data-i18n="story.t3">Reported</b><span data-i18n="story.s3">Turned into a report you can read in a minute.</span></div></li>
-            <li data-n="04"><div><b data-i18n="story.t4">Acted on</b><span data-i18n="story.s4">With the one number that needs a phone call today.</span></div></li>
-            <li data-n="05"><div><b data-i18n="story.t5">Revenue</b><span data-i18n="story.s5">Timely follow-ups bring the orders back.</span></div></li>
+            <li class="on" data-n="01" tabindex="0" role="button" aria-pressed="true"><div><b data-i18n="story.t1">Scattered</b><span data-i18n="story.s1">Challans, bills and Excel sheets spread across the desk.</span></div></li>
+            <li data-n="02" tabindex="0" role="button" aria-pressed="false"><div><b data-i18n="story.t2">Matched</b><span data-i18n="story.s2">Cleaned up and lined up in one ledger.</span></div></li>
+            <li data-n="03" tabindex="0" role="button" aria-pressed="false"><div><b data-i18n="story.t3">Reported</b><span data-i18n="story.s3">Turned into a report you can read in a minute.</span></div></li>
+            <li data-n="04" tabindex="0" role="button" aria-pressed="false"><div><b data-i18n="story.t4">Acted on</b><span data-i18n="story.s4">With the one number that needs a phone call today.</span></div></li>
+            <li data-n="05" tabindex="0" role="button" aria-pressed="false"><div><b data-i18n="story.t5">Revenue</b><span data-i18n="story.s5">Timely follow-ups bring the orders back.</span></div></li>
           </ol>
-          <div class="story-canvas"><span class="story-bar" id="story-bar"></span><canvas id="story-c" aria-hidden="true"></canvas><p class="story-note" data-i18n="story.note">Illustration with example data. Keep scrolling.</p></div>
+          <div class="story-canvas"><span class="story-bar" id="story-bar"></span><canvas id="story-c" aria-hidden="true"></canvas><p class="story-note" data-i18n="story.note">Illustration with example data.</p></div>
+          <div class="story-dots" id="story-dots" aria-hidden="true"><button type="button" class="on" tabindex="-1"></button><button type="button" tabindex="-1"></button><button type="button" tabindex="-1"></button><button type="button" tabindex="-1"></button><button type="button" tabindex="-1"></button></div>
         </div>
       </div>
     </div>
@@ -846,7 +856,7 @@ form .btn.sent{animation:press .5s var(--ease)}
       "demo.auto":"ऑटो डेमो","num.label":"आँकड़ों में","num.k1":"साल डेटा एनालिसिस में, पुणे और न्यूयॉर्क में","num.k2":"बिज़नेस को अपेक्षा अलॉयज़ माल देता है, मेरा पहला क्लाइंट","num.k3":"मरीज़ों के रिव्यू, मेरी बनाई टेक्स्ट-माइनिंग पाइपलाइन ने छाँटे","num.k4":"महीने की सेल्स रिपोर्ट बनाने में कम समय",
       "problems.fix":"इनमें से हर एक ठीक हो सकता है, ज़्यादातर सॉफ़्टवेयर बदले बिना।",
       "floor.label":"शॉप फ़्लोर पर","floor.h2":"शुरुआत शॉप फ़्लोर से होती है","floor.cap":"सॉ पर हर कटिंग एक वज़न, एक चालान और खाते की एक लाइन बनती है। मैं इसी डेटा पर काम करता हूँ।","floor.note":"चित्रण: भोसरी MIDC का एक स्टील स्टॉकिस्ट।",
-      "story.label":"डेस्क से फ़ैसले तक","story.h2":"जब मैं काम करता हूँ, तो आपके डेटा के साथ क्या होता है","story.t1":"बिखरा हुआ","story.s1":"गोदाम से आए चालान, बिल और Excel शीट, डेस्क पर बिखरे हुए।","story.t2":"मिलाया गया","story.s2":"साफ़ करके एक ही लेजर में सीधा किया गया।","story.t3":"रिपोर्ट","story.s3":"एक मिनट में पढ़ी जा सकने वाली रिपोर्ट।","story.t4":"कार्रवाई","story.s4":"वह एक आँकड़ा जिस पर आज फ़ोन करना ज़रूरी है।","story.t5":"कमाई","story.s5":"समय पर फ़ॉलो-अप से ऑर्डर वापस आते हैं।","story.note":"उदाहरण डेटा के साथ चित्रण। स्क्रॉल करते रहें।","story.flag":"पार्टी A की खरीद 43% घटी। इस हफ़्ते फ़ोन करें।","story.rev":"वापस आए ऑर्डर (उदाहरण)","story.party":"पार्टी","story.qty":"टन",
+      "story.label":"डेस्क से फ़ैसले तक","story.h2":"जब मैं काम करता हूँ, तो आपके डेटा के साथ क्या होता है","story.t1":"बिखरा हुआ","story.s1":"गोदाम से आए चालान, बिल और Excel शीट, डेस्क पर बिखरे हुए।","story.t2":"मिलाया गया","story.s2":"साफ़ करके एक ही लेजर में सीधा किया गया।","story.t3":"रिपोर्ट","story.s3":"एक मिनट में पढ़ी जा सकने वाली रिपोर्ट।","story.t4":"कार्रवाई","story.s4":"वह एक आँकड़ा जिस पर आज फ़ोन करना ज़रूरी है।","story.t5":"कमाई","story.s5":"समय पर फ़ॉलो-अप से ऑर्डर वापस आते हैं।","story.note":"उदाहरण डेटा के साथ चित्रण।","story.flag":"पार्टी A की खरीद 43% घटी। इस हफ़्ते फ़ोन करें।","story.rev":"वापस आए ऑर्डर (उदाहरण)","story.party":"पार्टी","story.qty":"टन",
       "cmp.t":"स्टॉक रजिस्टर बनाम खरीद की एंट्री","cmp.hint":"तुलना के लिए खींचें","cmp.bought":"खरीदा","cmp.record":"रिकॉर्ड में","cmp.gap":"अंतर","cmp.note":"उदाहरण के आँकड़े, kg में, क्लाइंट के असली रिकॉर्ड नहीं।",
       "stamp.ok":"मंज़ूर","stamp.bad":"रोका गया","stamp.match":"मिलान सही","stamp.won":"ऑर्डर मिला",
       "f.preview":"आपका मैसेज, जैसा पहुँचेगा","f.prevEmpty":"ऊपर लिखें, आपका मैसेज यहाँ दिखेगा।","closing.h2":"आपके डेटा में जवाब पहले से हैं। चलिए उसे काम पर लगाएँ।",
@@ -906,7 +916,7 @@ form .btn.sent{animation:press .5s var(--ease)}
       "demo.auto":"ऑटो डेमो","num.label":"आकड्यांत","num.k1":"वर्षे डेटा विश्लेषणात, पुणे आणि न्यूयॉर्कमध्ये","num.k2":"व्यवसायांना अपेक्षा अलॉयज माल पुरवते, माझा पहिला क्लायंट","num.k3":"रुग्णांचे रिव्ह्यू, मी बनवलेल्या टेक्स्ट-मायनिंग पाइपलाइनने वर्गीकृत केले","num.k4":"मासिक विक्री रिपोर्ट तयार करण्यात कमी वेळ",
       "problems.fix":"यातील प्रत्येक गोष्ट सुधारता येते, बहुतेक वेळा सॉफ्टवेअर न बदलता.",
       "floor.label":"शॉप फ्लोरवर","floor.h2":"सुरुवात शॉप फ्लोरपासून होते","floor.cap":"सॉवरील प्रत्येक कटिंग एक वजन, एक चलन आणि खात्यातील एक ओळ बनते. मी याच डेटावर काम करतो.","floor.note":"चित्रण: भोसरी MIDC मधील एक स्टील स्टॉकिस्ट.",
-      "story.label":"डेस्कपासून निर्णयापर्यंत","story.h2":"मी काम करतो तेव्हा तुमच्या डेटाचे काय होते","story.t1":"विखुरलेले","story.s1":"गोडाऊनमधून आलेली चलनं, बिलं आणि Excel शीट, डेस्कवर विखुरलेली.","story.t2":"जुळवले","story.s2":"स्वच्छ करून एकाच लेजरमध्ये मांडले.","story.t3":"रिपोर्ट","story.s3":"एका मिनिटात वाचता येईल असा रिपोर्ट.","story.t4":"कृती","story.s4":"तो एक आकडा ज्यावर आज फोन करणे गरजेचे आहे.","story.t5":"कमाई","story.s5":"वेळेवर फॉलो-अप केल्याने ऑर्डर परत येतात.","story.note":"उदाहरण डेटासह चित्रण. स्क्रोल करत राहा.","story.flag":"पार्टी A ची खरेदी 43% घटली. या आठवड्यात फोन करा.","story.rev":"परत आलेल्या ऑर्डर (उदाहरण)","story.party":"पार्टी","story.qty":"टन",
+      "story.label":"डेस्कपासून निर्णयापर्यंत","story.h2":"मी काम करतो तेव्हा तुमच्या डेटाचे काय होते","story.t1":"विखुरलेले","story.s1":"गोडाऊनमधून आलेली चलनं, बिलं आणि Excel शीट, डेस्कवर विखुरलेली.","story.t2":"जुळवले","story.s2":"स्वच्छ करून एकाच लेजरमध्ये मांडले.","story.t3":"रिपोर्ट","story.s3":"एका मिनिटात वाचता येईल असा रिपोर्ट.","story.t4":"कृती","story.s4":"तो एक आकडा ज्यावर आज फोन करणे गरजेचे आहे.","story.t5":"कमाई","story.s5":"वेळेवर फॉलो-अप केल्याने ऑर्डर परत येतात.","story.note":"उदाहरण डेटासह चित्रण.","story.flag":"पार्टी A ची खरेदी 43% घटली. या आठवड्यात फोन करा.","story.rev":"परत आलेल्या ऑर्डर (उदाहरण)","story.party":"पार्टी","story.qty":"टन",
       "cmp.t":"स्टॉक रजिस्टर विरुद्ध खरेदीच्या एंट्री","cmp.hint":"तुलनेसाठी ओढा","cmp.bought":"खरेदी","cmp.record":"रेकॉर्डवर","cmp.gap":"फरक","cmp.note":"उदाहरणाचे आकडे, kg मध्ये, क्लायंटचे खरे रेकॉर्ड नाहीत.",
       "stamp.ok":"मंजूर","stamp.bad":"थांबवले","stamp.match":"ताळमेळ बरोबर","stamp.won":"ऑर्डर मिळाली",
       "f.preview":"तुमचा मेसेज, जसा पोहोचेल","f.prevEmpty":"वर लिहा, तुमचा मेसेज इथे दिसेल.","closing.h2":"तुमच्या डेटामध्ये उत्तरं आधीच आहेत. चला त्याला कामाला लावू.",
@@ -1176,7 +1186,9 @@ form .btn.sent{animation:press .5s var(--ease)}
   var run = $("#story-run"), cv = $("#story-c"), steps = $$("#story-steps li"), sbar = $("#story-bar");
   var ctx = cv && cv.getContext("2d"), W = 0, H = 0, DPR = 1, C = {}, items = [], storyP = 0, raf = 0;
   var PARTIES = ["A", "B", "C", "D", "E", "F"], LAST = [12.4, 8.0, 6.2, 9.5, 7.6, 6.9], NOW = [7.1, 5.6, 5.1, 9.8, 8.1, 6.6], BACK = [11.6, 7.4, 6.0, 9.9, 8.3, 6.8];
-  function colors(){ ["--ink", "--muted", "--rule", "--rule-strong", "--sheet", "--paper", "--margin", "--pen", "--ok", "--bad", "--ok-bg", "--bad-bg", "--pen-bg"].forEach(function(n){ C[n] = css(n); }); }
+  /* the sheet is always white paper, so the drawing uses the light ink palette in both themes */
+  function colors(){ C = { "--ink":"#14223A", "--muted":"#55655F", "--rule":"#D2DED5", "--rule-strong":"#AFC3B6", "--sheet":"#FFFFFF", "--paper":"#F2F5F1", "--margin":"#B3362A", "--pen":"#1D4DA6", "--ok":"#1C7347", "--bad":"#A8322A", "--ok-bg":"#E1F1E7", "--bad-bg":"#FAE6E2", "--pen-bg":"#E3EAF7" }; }
+  var storyTime = 0;
   function rnd(i){ var x = Math.sin(i*999.13)*43758.5453; return x - Math.floor(x); }
   function size(){
     if(!cv) return;
@@ -1248,7 +1260,8 @@ form .btn.sent{animation:press .5s var(--ease)}
       var cx = pad + colW*party + (colW - bw)/2, hTot = NOW[party]*scaleH;
       var bh = hTot*(half ? .45 : .55), by = half ? baseY - hTot : baseY - hTot*.55;
       var x, y, w, h, rot;
-      if(kChart <= 0){ x = lerp(it.sx, lx, kLedger); y = lerp(it.sy, ly, kLedger); w = lerp(it.sw, lw, kLedger); h = lerp(it.sh, lh, kLedger); rot = lerp(it.sr, 0, kLedger); }
+      var bob = Math.sin(storyTime*1.7 + i*1.3)*3*(1 - kLedger);
+      if(kChart <= 0){ x = lerp(it.sx, lx, kLedger); y = lerp(it.sy + bob, ly, kLedger); w = lerp(it.sw, lw, kLedger); h = lerp(it.sh, lh, kLedger); rot = lerp(it.sr + Math.sin(storyTime*1.3 + i)*.03, 0, kLedger); }
       else { x = lerp(lx, cx, kChart); y = lerp(ly, by, kChart); w = lerp(lw, bw, kChart); h = lerp(lh, bh, kChart); rot = 0; }
       var fade = 1 - clamp((kChart - .45)*2.4, 0, 1);
       if(kChart >= 1 || fade <= 0) return;
@@ -1345,25 +1358,55 @@ form .btn.sent{animation:press .5s var(--ease)}
       ctx.restore();
     }
   }
-  function storyScroll(){
-    if(!run) return;
-    var r = run.getBoundingClientRect(), total = r.height - innerHeight*.85;
-    var p = clamp(-r.top/Math.max(1, total), 0, 1);
-    if(reduce) p = 1;
-    if(Math.abs(p - storyP) < .0005 && W) return;
-    storyP = p;
-    var st = p < .16 ? 0 : p < .38 ? 1 : p < .6 ? 2 : p < .78 ? 3 : 4;
-    steps.forEach(function(li, i){ li.classList.toggle("on", i === st); });
-    sbar && sbar.style.setProperty("--sp", p);
-    cancelAnimationFrame(raf); raf = requestAnimationFrame(draw);
+  /* timeline: hold each stage, glide to the next, fade and loop */
+  var KEYS = [[0, .02], [2.4, .02], [4.0, .36], [6.0, .36], [7.8, .58], [9.6, .58], [10.6, .72], [12.8, .72], [14.6, 1], [17.6, 1]];
+  var LOOP = 18.2, STAGE_AT = [0.5, 4.0, 7.8, 10.6, 14.6], STAGE_P = [.02, .36, .58, .72, 1];
+  var dots = $$("#story-dots button"), playing = false, lastTs = 0, storyVisible = false;
+  function pAt(tt){
+    for(var k = 1; k < KEYS.length; k++){ if(tt <= KEYS[k][0]){ var a = KEYS[k - 1], b = KEYS[k]; return lerp(a[1], b[1], (tt - a[0])/Math.max(.001, b[0] - a[0])); } }
+    return 1;
   }
+  function stageOf(p){ return p < .16 ? 0 : p < .38 ? 1 : p < .6 ? 2 : p < .78 ? 3 : 4; }
+  function render(){
+    var st = stageOf(storyP);
+    steps.forEach(function(li, i){ li.classList.toggle("on", i === st); li.setAttribute("aria-pressed", i === st ? "true" : "false"); });
+    dots.forEach(function(d, i){ d.classList.toggle("on", i === st); });
+    if(sbar) sbar.style.setProperty("--sp", reduce ? STAGE_P[st] : storyTime/LOOP);
+    if(cv) cv.style.opacity = reduce ? 1 : (storyTime > 17.6 ? 1 - (storyTime - 17.6)/.6 : storyTime < .35 ? storyTime/.35 : 1);
+    draw();
+  }
+  function tick(ts){
+    if(!playing) return;
+    var dt = lastTs ? Math.min(.1, (ts - lastTs)/1000) : 0; lastTs = ts;
+    storyTime = (storyTime + dt) % LOOP; storyP = pAt(storyTime);
+    render();
+    raf = requestAnimationFrame(tick);
+  }
+  function setPlay(on){
+    on = on && !reduce && storyVisible && !document.hidden;
+    if(on === playing) return;
+    playing = on; lastTs = 0;
+    if(on) raf = requestAnimationFrame(tick); else cancelAnimationFrame(raf);
+  }
+  function jump(i){
+    if(reduce){ storyP = STAGE_P[i]; render(); return; }
+    storyTime = STAGE_AT[i]; storyP = pAt(storyTime); render();
+  }
+  steps.forEach(function(li, i){
+    li.addEventListener("click", function(){ jump(i); });
+    li.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); jump(i); } });
+  });
+  dots.forEach(function(d, i){ d.addEventListener("click", function(){ jump(i); }); });
   if(cv){
     colors(); size();
-    addEventListener("scroll", storyScroll, { passive: true });
-    addEventListener("resize", function(){ size(); storyScroll(); });
-    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function(){ colors(); draw(); });
+    storyP = reduce ? 1 : pAt(0);
+    render();
+    addEventListener("resize", function(){ size(); render(); });
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ draw(); });
-    storyScroll();
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(es){ storyVisible = es[0].isIntersecting; setPlay(true); }, { threshold: .2 }).observe(cv);
+    } else { storyVisible = true; setPlay(true); }
+    document.addEventListener("visibilitychange", function(){ setPlay(true); });
   }
 
   /* language changes */

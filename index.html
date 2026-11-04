@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Husein Ghadiali | Data, Software & Websites for MIDC Businesses, Pimpri-Chinchwad</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Data-driven solutions for manufacturers and traders in Pune, Pimpri-Chinchwad, Mumbai and across India (on-site or over Zoom/Teams): data analysis, reports and dashboards, automation for any billing, accounting or ERP software, process consulting and websites. By Husein Ghadiali.">
+<meta name="description" content="Data-driven solutions for manufacturers and traders in Pune, Pimpri-Chinchwad, Mumbai and across India (on-site or over Zoom/Teams): data analysis, reports and dashboards, automation for any billing, accounting or ERP software, AI sales agents, process consulting and websites. By Husein Ghadiali.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..100,400..800&family=Mukta:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -431,6 +431,52 @@ form .btn.sent{animation:press .5s var(--ease)}
 .floor small{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);letter-spacing:.04em}
 @media (max-width:640px){.floor video{aspect-ratio:4/3}}
 
+/* AI phone sales agent: a live call card with waveform and transcript */
+.agent{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(1.25rem,3vw,2.25rem);align-items:start}
+.agent .txt{display:flex;flex-direction:column;gap:1rem}
+.agent .row-k{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.live{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ok);border:1px solid var(--ok);border-radius:99px;padding:.05rem .55rem}
+.live::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:var(--ok);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25;transform:scale(.7)}}
+.agent .tags{margin-top:0}
+.call{background:#F7F9F6;color:#14223A;border:1px solid #AFC3B6;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px -26px rgba(20,34,58,.45);color-scheme:light}
+.call-h{display:flex;align-items:center;gap:.7rem;padding:.75rem .95rem;background:#14223A;color:#F2F5F1}
+.call-ic{width:2.1rem;height:2.1rem;border-radius:50%;background:#1C7347;display:grid;place-items:center;flex:none;position:relative}
+.call-ic::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #1C7347;opacity:.6;animation:ring 1.8s ease-out infinite}
+@keyframes ring{from{transform:scale(.85);opacity:.7}to{transform:scale(1.35);opacity:0}}
+.call-ic svg{width:1.05rem;height:1.05rem}
+.call-h b{display:block;font-size:.95rem;line-height:1.2}
+.call-h small{font-family:var(--f-mono);font-size:.7rem;opacity:.75}
+.call-h .tm{margin-left:auto;font-family:var(--f-mono);font-size:.85rem;font-variant-numeric:tabular-nums}
+.wave{display:flex;align-items:center;gap:3px;height:2.6rem;padding:0 1rem;border-bottom:1px solid #D2DED5;background:#FFFFFF}
+.wave i{flex:1;height:12%;border-radius:2px;background:#AFC3B6;transition:background .3s}
+.wave.a i{background:#1D4DA6;animation:wv .9s ease-in-out infinite}
+.wave.c i{background:#B3362A;animation:wv .9s ease-in-out infinite}
+.wave i:nth-child(3n){animation-duration:.7s}.wave i:nth-child(4n+1){animation-duration:1.1s}.wave i:nth-child(5n+2){animation-delay:-.3s}.wave i:nth-child(7n){animation-delay:-.6s}
+@keyframes wv{0%,100%{height:12%}50%{height:90%}}
+.wave-l{font-family:var(--f-mono);font-size:.66rem;color:#55655F;min-width:5.2rem;letter-spacing:.04em;text-transform:uppercase}
+.tx{height:24.5rem;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:.55rem;padding:.9rem .95rem 1rem;position:relative;transition:opacity .5s}
+.tx.fade{opacity:0}
+.tx>*{opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.tx>.show{opacity:1;transform:none}
+.tx>.hide{display:none}
+.ln{display:flex;flex-direction:column;gap:.15rem;max-width:88%}
+.ln .who{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;color:#55655F}
+.ln p{padding:.5rem .7rem;border-radius:8px;font-size:.93rem;line-height:1.4;margin:0}
+.ln.a p{background:#FFFFFF;border:1px solid #D2DED5;border-top-left-radius:2px}
+.ln.c{align-self:flex-end;text-align:right}
+.ln.c p{background:#E3EAF7;border-top-right-radius:2px;text-align:left}
+.heard{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;align-self:flex-end;justify-content:flex-end}
+.heard span{font-family:var(--f-mono);font-size:.72rem;padding:.12rem .5rem;border-radius:4px;background:#FFFFFF;border:1px solid #1D4DA6;color:#1D4DA6}
+.heard span:first-child{border:0;background:none;color:#55655F;padding-left:0}
+.sys{align-self:center;font-family:var(--f-mono);font-size:.74rem;color:#1C7347;background:#E1F1E7;border-radius:99px;padding:.22rem .75rem}
+.moodchip{align-self:flex-end;font-family:var(--f-mono);font-size:.74rem;color:#A8322A;background:#FAE6E2;border-radius:99px;padding:.22rem .75rem}
+.tx .stamp{position:relative;right:auto;top:auto;align-self:flex-end;margin:.15rem .3rem 0 0;opacity:0;color:#A8322A;mix-blend-mode:multiply;transform:rotate(-9deg);flex:none}
+.tx .stamp.slam{opacity:.88}
+.call-f{font-family:var(--f-mono);font-size:.68rem;color:#55655F;padding:.45rem .95rem;border-top:1px solid #D2DED5;background:#FFFFFF}
+@media (max-width:860px){.agent{grid-template-columns:1fr}.tx{height:26rem}}
+@media (prefers-reduced-motion: reduce){.tx>*{opacity:1;transform:none}.tx{height:auto}.wave i{animation:none!important}}
+
 /* closing line */
 .closing{padding-block:clamp(3.5rem,8vw,6rem);border-top:1px solid var(--rule)}
 .closing .wrap{display:flex;flex-direction:column;gap:1.4rem;align-items:flex-start}
@@ -631,7 +677,7 @@ form .btn.sent{animation:press .5s var(--ease)}
       <div class="svc">
         <article class="rv" style="--d:0.00s"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" pathLength="1"/><path pathLength="1" d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><h3 data-i18n="s1.t">Software clean-up and automation</h3><p data-i18n="s1.d">Make the software you already have, whether accounting, ERP, billing or Excel, work together. Remove repeat entries, add checks at the right step, and build small tools where the software falls short.</p><p class="tags">Accounting · ERP · Billing · Excel · Python</p></article>
         <article class="rv" style="--d:0.10s"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 3.5V20h16.5"/><path pathLength="1" d="M8 16.5v-4M12 16.5V8M16 16.5v-6"/></svg><h3 data-i18n="s2.t">Data analysis and reports</h3><p data-i18n="s2.d">Sales by party and grade, rate history, margins, slow-moving stock, and parties who are buying less. Clear reports your team can open on any day, not just at month-end.</p><p class="tags">Excel · Power BI · SQL</p></article>
-        <article class="rv" style="--d:0.00s"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect pathLength="1" x="3" y="4.5" width="18" height="14" rx="1.5"/><path pathLength="1" d="M3 8.5h18M7 15l2.5-3 2 2 3.5-4"/></svg><h3 data-i18n="s3.t">Websites for industrial businesses</h3><p data-i18n="s3.d">A fast site with your products, photos and a WhatsApp quote button, in English, Hindi and Marathi, set up so buyers can find you on Google.</p><p class="tags" data-i18n="s3.k">Catalogue · WhatsApp · Google</p></article>
+        <article class="rv" style="--d:0.00s"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect pathLength="1" x="3" y="4.5" width="18" height="14" rx="1.5"/><path pathLength="1" d="M3 8.5h18M7 15l2.5-3 2 2 3.5-4"/></svg><h3 data-i18n="s3.t">Websites and AI sales agents</h3><p data-i18n="s3.d">A fast site with your products, photos and a WhatsApp quote button, in English, Hindi and Marathi, set up so buyers can find you on Google. Add an AI phone agent that answers enquiry calls and sends them to you on WhatsApp and email.</p><p class="tags" data-i18n="s3.k">Catalogue · WhatsApp · AI calls</p></article>
         <article class="rv" style="--d:0.10s"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="1" cx="5" cy="6" r="2"/><circle pathLength="1" cx="19" cy="18" r="2"/><path pathLength="1" d="M7 6h6a3 3 0 0 1 0 6h-2a3 3 0 0 0 0 6h6"/></svg><h3 data-i18n="s4.t">Process consulting</h3><p data-i18n="s4.d">We walk through how an order moves from enquiry to dispatch, find where errors creep in, and fix the step rather than blame the person.</p><p class="tags" data-i18n="s4.k">Enquiry → Dispatch · Stock · Billing</p></article>
         <article class="rv" style="--d:0.00s"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 20.5h18"/><path pathLength="1" d="M3 16l5-5 4 3 4.5-6 4.5-3"/></svg><h3 data-i18n="s5.t">Forecasting and machine learning</h3><p data-i18n="s5.d">Forecast sales, demand and cash flow from your own history. Predict which customers may slow down, which payments may come late and what to restock, with Python models built on your data.</p><p class="tags" data-i18n="s5.k">Time series · Prediction models · Python</p></article>
         <article class="rv" style="--d:0.10s"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 4.5h16v11H9.5L5 19.5v-4H4z"/><path pathLength="1" d="M8 8.5h8M8 11.5h5"/></svg><h3 data-i18n="s6.t">Text and review analytics</h3><p data-i18n="s6.d">Turn Google reviews, customer complaints and feedback into clear themes: what people praise, what they complain about, and which product or department is behind it.</p><p class="tags" data-i18n="s6.k">Sentiment · Topics · NLP</p></article>
@@ -678,6 +724,33 @@ form .btn.sent{animation:press .5s var(--ease)}
           <p class="cmp-note" data-i18n="cmp.note">Example figures in kg, not the client's actual records.</p>
         </div>
         <p class="result"><span data-i18n="c1.r">Result: stock against invoices is now accurate.</span><span class="stamp ok" id="stamp2" data-i18n="stamp.match" aria-hidden="true">Matched</span></p>
+      </article>
+
+      <article class="feature rv" id="agent-card">
+        <div class="agent">
+          <div class="txt">
+            <div class="row-k"><p class="kind" data-i18n="ag.tag">AI · Voice · Sales</p><span class="live" data-i18n="ag.live">Live</span></div>
+            <h3 data-i18n="ag.t">An AI sales agent that answers the phone</h3>
+            <p data-i18n="ag.d">Built for Apeksha Alloys. Customers call and speak naturally in Hindi, Marathi or English. The agent understands steel grades, sizes and quantities (EN31, C45, 20MnCr5, 80 dia, 120 kilo), takes down the enquiry and sends it to the team on email and WhatsApp. It also takes feedback, picks up on how the caller is feeling and responds: a thank-you when they’re happy, an apology and a call-back flag when they’re not.</p>
+            <p class="tags">Python · Django · Sarvam AI speech · Docker</p>
+          </div>
+          <div class="call" aria-label="Example call transcript">
+            <div class="call-h"><span class="call-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><b data-i18n="ag.call">Incoming call · Apeksha Alloys</b><small data-i18n="ag.agent">AI sales agent</small></div><span class="tm" id="call-tm">00:00</span></div>
+            <div class="wave" id="wave" aria-hidden="true"><span class="wave-l" id="wave-l">…</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="tx" id="tx">
+              <div class="ln a" data-w="a"><span class="who" data-i18n="ag.agentShort">AI agent</span><p>Namaste! Apeksha Alloys, main aapki kya madad kar sakta hoon?</p></div>
+              <div class="ln c" data-w="c"><span class="who" data-i18n="ag.caller">Caller</span><p>EN31 round bar chahiye, 80 dia, 120 kilo. Delivery Chakan mein.</p></div>
+              <div class="heard"><span data-i18n="ag.heard">Understood</span><span>EN31</span><span>Round bar</span><span>Ø 80 mm</span><span>120 kg</span><span>Chakan</span></div>
+              <div class="ln a" data-w="a"><span class="who" data-i18n="ag.agentShort">AI agent</span><p>Note kar liya. Aapki enquiry team ko bhej di hai, rate jaldi milega.</p></div>
+              <div class="sys" data-i18n="ag.sent">Enquiry sent: email ✓ WhatsApp ✓</div>
+              <div class="ln c" data-w="c"><span class="who" data-i18n="ag.caller">Caller</span><p>Aur haan, pichla order do din late aaya tha. Accha nahi laga.</p></div>
+              <div class="moodchip" data-i18n="ag.mood">Mood: frustrated</div>
+              <div class="ln a" data-w="a"><span class="who" data-i18n="ag.agentShort">AI agent</span><p>Maaf kijiye, aage se dhyaan rakhenge. Team aaj hi aapko call karegi.</p></div>
+              <span class="stamp" id="stamp3" data-i18n="stamp.call" aria-hidden="true">Call back</span>
+            </div>
+            <p class="call-f" data-i18n="ag.note">Example call, shown as a transcript.</p>
+          </div>
+        </div>
       </article>
 
       <div class="more" id="more">
@@ -819,7 +892,7 @@ form .btn.sent{animation:press .5s var(--ease)}
       "services.label":"सेवाएँ","services.h2":"मैं क्या करता हूँ",
       "s1.t":"सॉफ़्टवेयर की सफ़ाई और ऑटोमेशन","s1.d":"आपके पास जो सॉफ़्टवेयर पहले से है, अकाउंटिंग, ERP, बिलिंग या Excel, उसे एक साथ काम करवाना। दोहरी एंट्री हटाना, सही कदम पर जाँच लगाना, और जहाँ सॉफ़्टवेयर कम पड़े वहाँ छोटे टूल बनाना।",
       "s2.t":"डेटा एनालिसिस और रिपोर्ट","s2.d":"पार्टी और ग्रेड के हिसाब से बिक्री, रेट का इतिहास, मार्जिन, धीमा चलने वाला स्टॉक, और कम खरीद रही पार्टियाँ। साफ़ रिपोर्ट जो आपकी टीम किसी भी दिन खोल सके, सिर्फ़ महीने के आख़िर में नहीं।",
-      "s3.t":"इंडस्ट्रियल बिज़नेस के लिए वेबसाइट","s3.d":"आपके प्रोडक्ट, फ़ोटो और WhatsApp कोटेशन बटन वाली तेज़ वेबसाइट, अंग्रेज़ी, हिंदी और मराठी में, ताकि खरीदार आपको Google पर ढूँढ सकें।","s3.k":"कैटलॉग · WhatsApp · Google",
+      "s3.t":"वेबसाइट और AI सेल्स एजेंट","s3.d":"आपके प्रोडक्ट, फ़ोटो और WhatsApp कोटेशन बटन वाली तेज़ वेबसाइट, अंग्रेज़ी, हिंदी और मराठी में, ताकि खरीदार आपको Google पर ढूँढ सकें। साथ में एक AI फ़ोन एजेंट जो पूछताछ के कॉल लेता है और उन्हें WhatsApp और ईमेल पर आप तक पहुँचाता है।","s3.k":"कैटलॉग · WhatsApp · AI कॉल",
       "s4.t":"प्रोसेस कंसल्टिंग","s4.d":"हम देखते हैं कि ऑर्डर पूछताछ से डिस्पैच तक कैसे चलता है, गलतियाँ कहाँ होती हैं, और आदमी को दोष देने के बजाय उस कदम को ठीक करते हैं।","s4.k":"पूछताछ → डिस्पैच · स्टॉक · बिलिंग","s5.t":"फ़ोरकास्टिंग और मशीन लर्निंग","s5.d":"आपके अपने पुराने डेटा से बिक्री, माँग और कैश फ़्लो का अनुमान। आपके डेटा पर बने Python मॉडल से अंदाज़ा कि कौन से ग्राहक कम खरीद सकते हैं, कौन सा पेमेंट देर से आ सकता है, और क्या फिर से मँगवाना है।","s5.k":"टाइम सीरीज़ · प्रेडिक्शन मॉडल · Python","s6.t":"टेक्स्ट और रिव्यू एनालिसिस","s6.d":"Google रिव्यू, ग्राहकों की शिकायतें और फ़ीडबैक को साफ़ विषयों में बदलना: लोग किसकी तारीफ़ करते हैं, किसकी शिकायत करते हैं, और इसके पीछे कौन सा प्रोडक्ट या विभाग है।","s6.k":"सेंटिमेंट · विषय · NLP",
       "work.label":"काम","work.h2":"केस स्टडी: अपेक्षा अलॉयज़ इन LLP",
       "work.intro":"भोसरी MIDC का स्टील स्टॉकिस्ट, जो 500+ बिज़नेस को कार्बन, अलॉय और टूल स्टील साइज़ में काटकर देता है। यह मेरे परिवार का बिज़नेस है और मेरा पहला क्लाइंट।",
@@ -853,6 +926,7 @@ form .btn.sent{animation:press .5s var(--ease)}
       "direct.h":"या सीधे संपर्क करें","direct.call":"कॉल","direct.email":"ईमेल","copy":"कॉपी","copied":"कॉपी हो गया",
       "direct.area":"मैं पुणे और पिंपरी-चिंचवड में बिज़नेस से मिलने आता हूँ, और भारत में कहीं के भी क्लाइंट के साथ Zoom या Teams पर काम करता हूँ।",
       "footer.tag":"पूरे भारत के बिज़नेस के लिए डेटा, सॉफ़्टवेयर और वेबसाइट, पिंपरी-चिंचवड से।",
+      "ag.tag":"AI · वॉइस · सेल्स","ag.live":"लाइव","ag.t":"फ़ोन उठाने वाला AI सेल्स एजेंट","ag.d":"अपेक्षा अलॉयज़ के लिए बनाया। ग्राहक कॉल करके हिंदी, मराठी या अंग्रेज़ी में आराम से बात करते हैं। एजेंट स्टील के ग्रेड, साइज़ और मात्रा समझता है (EN31, C45, 20MnCr5, 80 dia, 120 किलो), पूछताछ नोट करता है और टीम को ईमेल और WhatsApp पर भेजता है। यह फ़ीडबैक भी लेता है, कॉल करने वाले का मूड समझता है और उसी हिसाब से जवाब देता है: खुश हों तो धन्यवाद, नाराज़ हों तो माफ़ी और कॉल-बैक के लिए फ़्लैग।","ag.call":"इनकमिंग कॉल · अपेक्षा अलॉयज़","ag.agent":"AI सेल्स एजेंट","ag.agentShort":"AI एजेंट","ag.caller":"ग्राहक","ag.heard":"समझा","ag.sent":"पूछताछ भेजी: ईमेल ✓ WhatsApp ✓","ag.mood":"मूड: नाराज़","ag.note":"उदाहरण कॉल, ट्रांसक्रिप्ट के रूप में।","ag.speakA":"एजेंट बोल रहा है","ag.speakC":"ग्राहक बोल रहा है","stamp.call":"कॉल-बैक",
       "demo.auto":"ऑटो डेमो","num.label":"आँकड़ों में","num.k1":"साल डेटा एनालिसिस में, पुणे और न्यूयॉर्क में","num.k2":"बिज़नेस को अपेक्षा अलॉयज़ माल देता है, मेरा पहला क्लाइंट","num.k3":"मरीज़ों के रिव्यू, मेरी बनाई टेक्स्ट-माइनिंग पाइपलाइन ने छाँटे","num.k4":"महीने की सेल्स रिपोर्ट बनाने में कम समय",
       "problems.fix":"इनमें से हर एक ठीक हो सकता है, ज़्यादातर सॉफ़्टवेयर बदले बिना।",
       "floor.label":"शॉप फ़्लोर पर","floor.h2":"शुरुआत शॉप फ़्लोर से होती है","floor.cap":"सॉ पर हर कटिंग एक वज़न, एक चालान और खाते की एक लाइन बनती है। मैं इसी डेटा पर काम करता हूँ।","floor.note":"चित्रण: भोसरी MIDC का एक स्टील स्टॉकिस्ट।",
@@ -879,7 +953,7 @@ form .btn.sent{animation:press .5s var(--ease)}
       "services.label":"सेवा","services.h2":"मी काय करतो",
       "s1.t":"सॉफ्टवेअरची साफसफाई आणि ऑटोमेशन","s1.d":"तुमच्याकडे आधीपासून असलेले सॉफ्टवेअर, अकाउंटिंग, ERP, बिलिंग किंवा Excel, एकत्र चालवणे. दुबार एंट्री काढून टाकणे, योग्य टप्प्यावर तपासणी लावणे, आणि जिथे सॉफ्टवेअर कमी पडते तिथे छोटी टूल्स बनवणे.",
       "s2.t":"डेटा विश्लेषण आणि रिपोर्ट","s2.d":"पार्टी आणि ग्रेडनुसार विक्री, दरांचा इतिहास, मार्जिन, हळू हलणारा स्टॉक, आणि कमी खरेदी करणाऱ्या पार्ट्या. स्पष्ट रिपोर्ट जे तुमची टीम कोणत्याही दिवशी पाहू शकते, फक्त महिनाअखेरीला नाही.",
-      "s3.t":"औद्योगिक व्यवसायांसाठी वेबसाइट","s3.d":"तुमची उत्पादने, फोटो आणि WhatsApp कोटेशन बटण असलेली वेगवान वेबसाइट, इंग्रजी, हिंदी आणि मराठीत, जेणेकरून खरेदीदार तुम्हाला Google वर शोधू शकतील.","s3.k":"कॅटलॉग · WhatsApp · Google",
+      "s3.t":"वेबसाइट आणि AI सेल्स एजंट","s3.d":"तुमची उत्पादने, फोटो आणि WhatsApp कोटेशन बटण असलेली वेगवान वेबसाइट, इंग्रजी, हिंदी आणि मराठीत, जेणेकरून खरेदीदार तुम्हाला Google वर शोधू शकतील. सोबत एक AI फोन एजंट जो चौकशीचे कॉल घेतो आणि ते WhatsApp व ईमेलवर तुमच्यापर्यंत पोहोचवतो.","s3.k":"कॅटलॉग · WhatsApp · AI कॉल",
       "s4.t":"प्रक्रिया सल्ला","s4.d":"ऑर्डर चौकशीपासून डिस्पॅचपर्यंत कसा जातो ते आपण पाहतो, चुका कुठे होतात ते शोधतो, आणि माणसाला दोष देण्याऐवजी ती पायरी सुधारतो.","s4.k":"चौकशी → डिस्पॅच · स्टॉक · बिलिंग","s5.t":"फोरकास्टिंग आणि मशीन लर्निंग","s5.d":"तुमच्याच जुन्या डेटावरून विक्री, मागणी आणि कॅश फ्लोचा अंदाज. तुमच्या डेटावर बनवलेल्या Python मॉडेलने अंदाज: कोणते ग्राहक खरेदी कमी करू शकतात, कोणते पेमेंट उशिरा येऊ शकते, आणि काय पुन्हा मागवायचे.","s5.k":"टाइम सीरीज · प्रेडिक्शन मॉडेल · Python","s6.t":"टेक्स्ट आणि रिव्ह्यू विश्लेषण","s6.d":"Google रिव्ह्यू, ग्राहकांच्या तक्रारी आणि फीडबॅकमधून स्पष्ट मुद्दे काढणे: लोक कशाचे कौतुक करतात, कशाची तक्रार करतात, आणि त्यामागे कोणते उत्पादन किंवा विभाग आहे.","s6.k":"सेंटिमेंट · विषय · NLP",
       "work.label":"काम","work.h2":"केस स्टडी: अपेक्षा अलॉयज इन LLP",
       "work.intro":"भोसरी MIDC मधील स्टील स्टॉकिस्ट, जो 500+ व्यवसायांना कार्बन, अलॉय आणि टूल स्टील मापात कापून पुरवतो. हा माझ्या कुटुंबाचा व्यवसाय आहे आणि माझा पहिला क्लायंट.",
@@ -913,6 +987,7 @@ form .btn.sent{animation:press .5s var(--ease)}
       "direct.h":"किंवा थेट संपर्क करा","direct.call":"कॉल","direct.email":"ईमेल","copy":"कॉपी","copied":"कॉपी झाले",
       "direct.area":"मी पुणे आणि पिंपरी-चिंचवडमधील व्यवसायांना भेट देतो, आणि भारतात कुठेही असलेल्या क्लायंटसोबत Zoom किंवा Teams वर काम करतो.",
       "footer.tag":"भारतभरातील व्यवसायांसाठी डेटा, सॉफ्टवेअर आणि वेबसाइट, पिंपरी-चिंचवडमधून.",
+      "ag.tag":"AI · व्हॉइस · सेल्स","ag.live":"लाइव्ह","ag.t":"फोन उचलणारा AI सेल्स एजंट","ag.d":"अपेक्षा अलॉयजसाठी बनवला. ग्राहक कॉल करून हिंदी, मराठी किंवा इंग्रजीत सहज बोलतात. एजंट स्टीलचे ग्रेड, साइज आणि प्रमाण समजतो (EN31, C45, 20MnCr5, 80 dia, 120 किलो), चौकशी नोंदवतो आणि टीमला ईमेल व WhatsApp वर पाठवतो. तो फीडबॅकही घेतो, कॉल करणाऱ्याचा मूड ओळखतो आणि त्यानुसार उत्तर देतो: खूश असतील तर आभार, नाराज असतील तर माफी आणि कॉल-बॅकसाठी फ्लॅग.","ag.call":"इनकमिंग कॉल · अपेक्षा अलॉयज","ag.agent":"AI सेल्स एजंट","ag.agentShort":"AI एजंट","ag.caller":"ग्राहक","ag.heard":"समजले","ag.sent":"चौकशी पाठवली: ईमेल ✓ WhatsApp ✓","ag.mood":"मूड: नाराज","ag.note":"उदाहरण कॉल, ट्रान्सक्रिप्टच्या स्वरूपात.","ag.speakA":"एजंट बोलत आहे","ag.speakC":"ग्राहक बोलत आहे","stamp.call":"कॉल-बॅक",
       "demo.auto":"ऑटो डेमो","num.label":"आकड्यांत","num.k1":"वर्षे डेटा विश्लेषणात, पुणे आणि न्यूयॉर्कमध्ये","num.k2":"व्यवसायांना अपेक्षा अलॉयज माल पुरवते, माझा पहिला क्लायंट","num.k3":"रुग्णांचे रिव्ह्यू, मी बनवलेल्या टेक्स्ट-मायनिंग पाइपलाइनने वर्गीकृत केले","num.k4":"मासिक विक्री रिपोर्ट तयार करण्यात कमी वेळ",
       "problems.fix":"यातील प्रत्येक गोष्ट सुधारता येते, बहुतेक वेळा सॉफ्टवेअर न बदलता.",
       "floor.label":"शॉप फ्लोरवर","floor.h2":"सुरुवात शॉप फ्लोरपासून होते","floor.cap":"सॉवरील प्रत्येक कटिंग एक वजन, एक चलन आणि खात्यातील एक ओळ बनते. मी याच डेटावर काम करतो.","floor.note":"चित्रण: भोसरी MIDC मधील एक स्टील स्टॉकिस्ट.",
@@ -925,6 +1000,7 @@ form .btn.sent{animation:press .5s var(--ease)}
     },
     en: {
       "demo.ok":"Ready to invoice","demo.left":"Stock left after this bill: {n} kg","demo.block":"Blocked: short by {n} kg","demo.blockSub":"Bring in material or lower the quantity first.",
+      "ag.speakA":"Agent speaking","ag.speakC":"Caller speaking",
       "stamp.ok":"Approved","stamp.bad":"Stopped","stamp.won":"Order won","story.flag":"Party A is down 43%. Call this week.","story.rev":"Orders won back (example)","story.party":"Party","story.qty":"tonnes","f.prevEmpty":"Type above and your message appears here.",
       "copied":"Copied","wa.hero":"Hello Husein, I'd like to book a free check-up for my business.","wa.form":"Hello Husein, I'd like a free check-up.","wa.issue":"What slows us down"
     }
@@ -1407,6 +1483,37 @@ form .btn.sent{animation:press .5s var(--ease)}
       new IntersectionObserver(function(es){ storyVisible = es[0].isIntersecting; setPlay(true); }, { threshold: .2 }).observe(cv);
     } else { storyVisible = true; setPlay(true); }
     document.addEventListener("visibilitychange", function(){ setPlay(true); });
+  }
+
+  /* AI agent call: lines appear in turn, the waveform follows the speaker, then the call loops */
+  var tx = $("#tx"), wave = $("#wave"), waveL = $("#wave-l"), tm = $("#call-tm"), stamp3 = $("#stamp3");
+  if(tx){
+    var parts = $$("#tx > :not(.stamp)"), callT0 = 0, callTimer = 0, seqTimers = [], callVisible = false, callRunning = false;
+    function speak(w){ if(!wave) return; wave.className = "wave" + (w ? " " + w : ""); if(waveL) waveL.textContent = w === "a" ? t("ag.speakA") : w === "c" ? t("ag.speakC") : "…"; }
+    function clearSeq(){ seqTimers.forEach(clearTimeout); seqTimers = []; clearInterval(callTimer); }
+    function at(ms, fn){ seqTimers.push(setTimeout(fn, ms)); }
+    function runCall(){
+      clearSeq(); callRunning = true;
+      tx.classList.remove("fade"); stamp3 && stamp3.classList.remove("slam");
+      parts.forEach(function(el){ el.classList.remove("show"); el.classList.add("hide"); });
+      callT0 = Date.now(); if(tm) tm.textContent = "00:00";
+      callTimer = setInterval(function(){ var sec = Math.floor((Date.now() - callT0)/1000); if(tm) tm.textContent = "00:" + String(sec).padStart(2, "0"); }, 500);
+      var tcur = 600;
+      parts.forEach(function(el){
+        var w = el.dataset.w, talk = w ? 1500 + el.textContent.length*18 : 0;
+        if(w){ at(tcur, function(){ speak(w); }); tcur += Math.min(talk, 2600); }
+        at(tcur, function(){ speak(""); el.classList.remove("hide"); requestAnimationFrame(function(){ el.classList.add("show"); }); });
+        tcur += w ? 650 : 900;
+      });
+      at(tcur + 200, function(){ stamp3 && slam(stamp3); });
+      at(tcur + 4200, function(){ tx.classList.add("fade"); });
+      at(tcur + 4800, function(){ if(callVisible && !document.hidden) runCall(); else { callRunning = false; clearSeq(); } });
+    }
+    if(reduce){ parts.forEach(function(el){ el.classList.add("show"); }); stamp3 && stamp3.classList.add("slam"); if(tm) tm.textContent = "00:24"; }
+    else if("IntersectionObserver" in window){
+      new IntersectionObserver(function(es){ callVisible = es[0].isIntersecting; if(callVisible && !callRunning) runCall(); }, { threshold: .3 }).observe(tx);
+      document.addEventListener("visibilitychange", function(){ if(!document.hidden && callVisible && !callRunning) runCall(); });
+    } else runCall();
   }
 
   /* language changes */

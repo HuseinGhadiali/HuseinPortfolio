@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Husein Ghadiali | Data, Software & Websites for MIDC Businesses, Pimpri-Chinchwad</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Data-driven solutions for manufacturers and traders in Pune, Pimpri-Chinchwad, Mumbai and across India (on-site or over Zoom/Teams): data analysis, reports and dashboards, automation for any billing, accounting or ERP software, AI sales agents, process consulting and websites. By Husein Ghadiali.">
+<meta name="description" content="Data-driven solutions for manufacturers and traders in Pune, Pimpri-Chinchwad, Mumbai and across India (on-site or over Zoom/Teams): data analysis, reports and dashboards, automation for any billing, accounting or ERP software, AI nesting for laser, plasma, gas and CNC plate cutting, AI sales agents, process consulting and websites. By Husein Ghadiali.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..100,400..800&family=Mukta:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -493,6 +493,45 @@ form .btn.sent{animation:press .5s var(--ease)}
   .tape{display:none}
 }
 </style>
+
+<style>
+/* ===== Plate nesting race ===== */
+:root{--steel:#DCE3E6;--steel-edge:#9FB0B6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--steel:#2E3D3F;--steel-edge:#4E6366}}
+:root[data-theme="dark"]{--steel:#2E3D3F;--steel-edge:#4E6366}
+.svc article.wide{grid-column:1/-1;padding-right:0}
+.svc article.wide::after{right:0}
+.nest{display:flex;flex-direction:column;gap:1rem}
+.nest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.nest-pan{margin:0;background:var(--sheet);border:1px solid var(--rule-strong);border-radius:4px;padding:1rem 1rem .9rem;display:flex;flex-direction:column;gap:.7rem;min-width:0}
+.nest-pan.ai{border-color:var(--pen);box-shadow:0 18px 40px -26px var(--pen)}
+.nest-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.nest-who{font-family:var(--f-display);font-weight:700;font-stretch:85%;font-size:var(--s1);line-height:1.2}
+.nest-pan.ai .nest-who{color:var(--pen)}
+.nest-clock{font-family:var(--f-mono);font-size:1.3rem;font-weight:500;font-variant-numeric:tabular-nums;color:var(--margin)}
+.nest-pan.ai .nest-clock{color:var(--pen)}
+.nest-stage{position:relative;aspect-ratio:2/1.1;width:100%}
+.nest-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.nest-stage .stamp{right:.6rem;top:.6rem}
+:lang(hi) .nest-stage .stamp,:lang(mr) .nest-stage .stamp{letter-spacing:0;font-stretch:90%}
+.nest-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:0;border-top:1px solid var(--rule)}
+.nest-stats div{padding-top:.5rem;min-width:0}
+.nest-stats dt{font-size:.8rem;color:var(--muted);line-height:1.3}
+.nest-stats dd{margin:0;font-family:var(--f-mono);font-size:1.15rem;font-weight:500;font-variant-numeric:tabular-nums}
+.nest-status{font-size:.92rem;color:var(--muted);min-height:2.7em;line-height:1.35}
+.nest-foot{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem}
+.nest-bars{flex:1 1 20rem;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.nb{display:grid;grid-template-columns:7.5rem minmax(0,1fr) 3rem;align-items:center;gap:.75rem;font-size:.9rem}
+.nb i{display:block;height:.7rem;background:var(--rule);border-radius:2px;overflow:hidden}
+.nb i b{display:block;height:100%;width:calc(var(--v,0)*1%);background:var(--margin);transition:width 1.2s var(--ease,ease)}
+.nb.ai i b{background:var(--pen)}
+.nb .v{font-family:var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.nest-note{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);line-height:1.5}
+.nest-cred{max-width:64ch;color:var(--muted)}
+.nest-cred b{color:var(--ok);font-weight:600}
+:lang(hi) .nest-note,:lang(mr) .nest-note{font-family:var(--f-body);font-size:.85rem}
+@media (max-width:760px){.nest-grid{grid-template-columns:1fr}.nb{grid-template-columns:6rem minmax(0,1fr) 2.8rem}}
+</style>
 </head>
 <body>
 
@@ -528,7 +567,7 @@ form .btn.sent{animation:press .5s var(--ease)}
       <p class="eyebrow" data-i18n="hero.eyebrow">Pune · Pimpri-Chinchwad · Mumbai · Across India</p>
       <h1 data-i18n="hero.h1">Put your business data to work.</h1>
       <svg class="ink-line" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 60 2, 120 11, 180 6 S 270 3, 298 7"/></svg>
-      <p class="lead" data-i18n="hero.lead">Reports and dashboards, forecasting, machine-learning predictions and text analytics, plus cleaner data, less manual entry and websites that bring in enquiries. Built on your own data, whatever software you run on: Tally, Busy, SAP, a custom ERP or Excel.</p>
+      <p class="lead" data-i18n="hero.lead">Reports and dashboards, forecasting, machine-learning predictions, text analytics and AI nesting for plate cutting, plus cleaner data, less manual entry and websites that bring in enquiries. Built on your own data, whatever software you run on: Tally, Busy, SAP, a custom ERP or Excel.</p>
       <div class="ctas">
         <a class="btn btn-pen js-wa-hero" href="https://wa.me/917887884566" target="_blank" rel="noopener"><svg class="wa-ico"><use href="#wa"/></svg><span data-i18n="hero.cta1">Book a free check-up on WhatsApp</span></a>
         <a class="btn btn-line" href="#work" data-i18n="hero.cta2">See the Apeksha Alloys case</a>
@@ -641,6 +680,7 @@ form .btn.sent{animation:press .5s var(--ease)}
         <li><span class="strike" data-i18n="p3">Monthly reports are put together by hand, so they arrive late.</span></li>
         <li><span class="strike" data-i18n="p4">Rates and party history live in one person's head.</span></li>
         <li><span class="strike" data-i18n="p5">The only online presence is an old IndiaMART or JustDial listing.</span></li>
+        <li><span class="strike" data-i18n="p6">Plate-cutting layouts are placed by hand in CAD, and offcuts keep piling up.</span></li>
       </ul>
       <p class="fixline" id="fixline" data-i18n="problems.fix">Every one of these can be fixed, usually without changing your software.</p>
     </div>
@@ -681,7 +721,43 @@ form .btn.sent{animation:press .5s var(--ease)}
         <article class="rv" style="--d:0.10s"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="1" cx="5" cy="6" r="2"/><circle pathLength="1" cx="19" cy="18" r="2"/><path pathLength="1" d="M7 6h6a3 3 0 0 1 0 6h-2a3 3 0 0 0 0 6h6"/></svg><h3 data-i18n="s4.t">Process consulting</h3><p data-i18n="s4.d">We walk through how an order moves from enquiry to dispatch, find where errors creep in, and fix the step rather than blame the person.</p><p class="tags" data-i18n="s4.k">Enquiry → Dispatch · Stock · Billing</p></article>
         <article class="rv" style="--d:0.00s"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 20.5h18"/><path pathLength="1" d="M3 16l5-5 4 3 4.5-6 4.5-3"/></svg><h3 data-i18n="s5.t">Forecasting and machine learning</h3><p data-i18n="s5.d">Forecast sales, demand and cash flow from your own history. Predict which customers may slow down, which payments may come late and what to restock, with Python models built on your data.</p><p class="tags" data-i18n="s5.k">Time series · Prediction models · Python</p></article>
         <article class="rv" style="--d:0.10s"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 4.5h16v11H9.5L5 19.5v-4H4z"/><path pathLength="1" d="M8 8.5h8M8 11.5h5"/></svg><h3 data-i18n="s6.t">Text and review analytics</h3><p data-i18n="s6.d">Turn Google reviews, customer complaints and feedback into clear themes: what people praise, what they complain about, and which product or department is behind it.</p><p class="tags" data-i18n="s6.k">Sentiment · Topics · NLP</p></article>
+        <article class="rv wide"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect pathLength="1" x="2.5" y="5" width="19" height="14" rx="1"/><path pathLength="1" d="M2.5 11h9M11.5 5v14M15 5v6M15 11h6.5M7 11v8"/></svg><h3 data-i18n="s7.t">AI nesting for plate cutting</h3><p data-i18n="s7.d">For laser, plasma, gas and CNC cutting. Instead of placing hundreds of small parts on each sheet by hand in CAD, an AI tool finds the layout with the least wastage, and keeps plate stock and offcuts sorted so they get used.</p><p class="tags" data-i18n="s7.k">Laser · Plasma · Gas · CNC · Nesting · Plate inventory</p></article>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="entry" id="nesting">
+  <div class="wrap">
+    <p class="entry-label rv" data-i18n="nest.label">Plate cutting</p>
+    <div class="entry-body">
+      <h2 class="rv" data-i18n="nest.h2">Same plate, same 44 parts. An hour by hand, seconds with AI.</h2>
+      <p class="intro rv" data-i18n="nest.intro">For laser, plasma, gas and CNC cutting, most shops still place parts on each sheet by hand in CAD, often hundreds at a time. AI nesting tries hundreds of layouts in seconds and keeps the one with the least scrap, and it keeps plate stock and offcuts sorted.</p>
+      <div class="nest rv" id="nest">
+        <div class="nest-grid">
+          <figure class="nest-pan">
+            <figcaption class="nest-top"><span class="nest-who" data-i18n="nest.hand">By hand in CAD</span><span class="nest-clock" id="nh-clock">00:58:40</span></figcaption>
+            <div class="nest-stage"><canvas id="nh-c" aria-hidden="true"></canvas><span class="stamp" id="nh-stamp" aria-hidden="true">≈ 1 hour</span></div>
+            <dl class="nest-stats"><div><dt data-i18n="nest.parts">Parts on plate</dt><dd id="nh-parts">34 / 44</dd></div><div><dt data-i18n="nest.used">Plate used</dt><dd id="nh-used">72%</dd></div><div><dt data-i18n="nest.scrap">Scrap</dt><dd id="nh-scrap">28%</dd></div></dl>
+            <p class="nest-status" id="nh-status" aria-live="off">Left over for the next plate: 10 parts</p>
+          </figure>
+          <figure class="nest-pan ai">
+            <figcaption class="nest-top"><span class="nest-who" data-i18n="nest.ai">AI nesting</span><span class="nest-clock" id="na-clock">00:00:10</span></figcaption>
+            <div class="nest-stage"><canvas id="na-c" aria-hidden="true"></canvas><span class="stamp ok" id="na-stamp" aria-hidden="true">10 sec</span></div>
+            <dl class="nest-stats"><div><dt data-i18n="nest.parts">Parts on plate</dt><dd id="na-parts">43 / 44</dd></div><div><dt data-i18n="nest.used">Plate used</dt><dd id="na-used">88%</dd></div><div><dt data-i18n="nest.scrap">Scrap</dt><dd id="na-scrap">12%</dd></div></dl>
+            <p class="nest-status" id="na-status" aria-live="off">Best of 305 layouts. Left over: 1</p>
+          </figure>
+        </div>
+        <div class="nest-foot">
+          <div class="nest-bars" role="img" aria-label="Plate used: by hand 72%, AI nesting 88%">
+            <div class="nb" id="nb-h" style="--v:72"><span data-i18n="nest.barH">By hand</span><i><b></b></i><span class="v">72%</span></div>
+            <div class="nb ai" id="nb-a" style="--v:88"><span data-i18n="nest.ai">AI nesting</span><i><b></b></i><span class="v">88%</span></div>
+          </div>
+          <button class="btn btn-line btn-sm" type="button" id="nest-replay" data-i18n="nest.replay">Replay</button>
+        </div>
+        <p class="nest-note" data-i18n="nest.note">Illustration with 44 example parts on a 2500 × 1250 mm plate. Real savings depend on your parts and machine.</p>
+      </div>
+      <p class="nest-cred rv"><b data-i18n="nest.credB">Already in use at Anucool Industrial Aids Pvt Ltd.</b> <span data-i18n="nest.cred">Parts are nested automatically, and plates and offcuts are tracked so the right plate is picked first.</span></p>
     </div>
   </div>
 </section>
@@ -880,7 +956,7 @@ form .btn.sent{animation:press .5s var(--ease)}
       "nav.services":"सेवाएँ","nav.work":"काम","nav.process":"काम का तरीका","nav.about":"परिचय","nav.contact":"संपर्क","nav.cta":"मुफ़्त जाँच",
       "hero.eyebrow":"पुणे · पिंपरी-चिंचवड · मुंबई · पूरे भारत में",
       "hero.h1":"अपने बिज़नेस के डेटा को काम पर लगाइए।",
-      "hero.lead":"रिपोर्ट और डैशबोर्ड, फ़ोरकास्टिंग, मशीन-लर्निंग से अनुमान और टेक्स्ट एनालिसिस, साथ ही साफ़ डेटा, कम हाथ की एंट्री और नई पूछताछ लाने वाली वेबसाइट। आपके अपने डेटा पर, आप जो भी सॉफ़्टवेयर चलाएँ: Tally, Busy, SAP, कस्टम ERP या Excel।",
+      "hero.lead":"रिपोर्ट और डैशबोर्ड, फ़ोरकास्टिंग, मशीन-लर्निंग से अनुमान, टेक्स्ट एनालिसिस और प्लेट कटिंग के लिए AI नेस्टिंग, साथ ही साफ़ डेटा, कम हाथ की एंट्री और नई पूछताछ लाने वाली वेबसाइट। आपके अपने डेटा पर, आप जो भी सॉफ़्टवेयर चलाएँ: Tally, Busy, SAP, कस्टम ERP या Excel।",
       "hero.cta1":"WhatsApp पर मुफ़्त जाँच बुक करें","hero.cta2":"अपेक्षा अलॉयज़ का उदाहरण देखें",
       "hero.note":"पुणे और न्यूयॉर्क में डेटा एनालिस्ट के रूप में 8 साल का अनुभव। 2015 से भोसरी MIDC के एक स्टील बिज़नेस में पार्टनर।",
       "demo.label":"आपका डेटा इन सवालों के जवाब दे सकता है","demo.sub":"क्या इस बिल के लिए स्टॉक है?","tab.stock":"स्टॉक जाँच","tab.rate":"रेट इतिहास","tab.party":"कम खरीद रही पार्टियाँ","rate.q":"पार्टी A को क्या रेट बताऊँ?","rate.date":"ऑर्डर तारीख","rate.rate":"रेट (₹/kg)","rate.sugg":"सुझाया रेट: ₹123–125/kg","rate.sub":"पिछले तीन ऑर्डर और आज की खरीद लागत के आधार पर।","rate.cap":"उदाहरण डेटा, अपेक्षा अलॉयज़ में बन रहे रेट फ़ाइंडर से।","party.q":"कौन से नियमित ग्राहक दूर हो रहे हैं?","party.p":"पार्टी","party.last":"पहले","party.now":"अब","party.chg":"बदलाव","party.flag":"3 पार्टियों की खरीद 15% से ज़्यादा घटी है। इस हफ़्ते फ़ोन करना ठीक रहेगा।","party.cap":"उदाहरण डेटा, पिछली और इस तिमाही की खरीद, टन में। यही एनालिसिस आपके अपने सेल्स रिकॉर्ड पर भी हो सकता है।","demo.item":"माल","demo.itemVal":"EN31 राउंड बार, Ø 80 mm",
@@ -893,7 +969,7 @@ form .btn.sent{animation:press .5s var(--ease)}
       "s1.t":"सॉफ़्टवेयर की सफ़ाई और ऑटोमेशन","s1.d":"आपके पास जो सॉफ़्टवेयर पहले से है, अकाउंटिंग, ERP, बिलिंग या Excel, उसे एक साथ काम करवाना। दोहरी एंट्री हटाना, सही कदम पर जाँच लगाना, और जहाँ सॉफ़्टवेयर कम पड़े वहाँ छोटे टूल बनाना।",
       "s2.t":"डेटा एनालिसिस और रिपोर्ट","s2.d":"पार्टी और ग्रेड के हिसाब से बिक्री, रेट का इतिहास, मार्जिन, धीमा चलने वाला स्टॉक, और कम खरीद रही पार्टियाँ। साफ़ रिपोर्ट जो आपकी टीम किसी भी दिन खोल सके, सिर्फ़ महीने के आख़िर में नहीं।",
       "s3.t":"वेबसाइट और AI सेल्स एजेंट","s3.d":"आपके प्रोडक्ट, फ़ोटो और WhatsApp कोटेशन बटन वाली तेज़ वेबसाइट, अंग्रेज़ी, हिंदी और मराठी में, ताकि खरीदार आपको Google पर ढूँढ सकें। साथ में एक AI फ़ोन एजेंट जो पूछताछ के कॉल लेता है और उन्हें WhatsApp और ईमेल पर आप तक पहुँचाता है।","s3.k":"कैटलॉग · WhatsApp · AI कॉल",
-      "s4.t":"प्रोसेस कंसल्टिंग","s4.d":"हम देखते हैं कि ऑर्डर पूछताछ से डिस्पैच तक कैसे चलता है, गलतियाँ कहाँ होती हैं, और आदमी को दोष देने के बजाय उस कदम को ठीक करते हैं।","s4.k":"पूछताछ → डिस्पैच · स्टॉक · बिलिंग","s5.t":"फ़ोरकास्टिंग और मशीन लर्निंग","s5.d":"आपके अपने पुराने डेटा से बिक्री, माँग और कैश फ़्लो का अनुमान। आपके डेटा पर बने Python मॉडल से अंदाज़ा कि कौन से ग्राहक कम खरीद सकते हैं, कौन सा पेमेंट देर से आ सकता है, और क्या फिर से मँगवाना है।","s5.k":"टाइम सीरीज़ · प्रेडिक्शन मॉडल · Python","s6.t":"टेक्स्ट और रिव्यू एनालिसिस","s6.d":"Google रिव्यू, ग्राहकों की शिकायतें और फ़ीडबैक को साफ़ विषयों में बदलना: लोग किसकी तारीफ़ करते हैं, किसकी शिकायत करते हैं, और इसके पीछे कौन सा प्रोडक्ट या विभाग है।","s6.k":"सेंटिमेंट · विषय · NLP",
+      "s4.t":"प्रोसेस कंसल्टिंग","s4.d":"हम देखते हैं कि ऑर्डर पूछताछ से डिस्पैच तक कैसे चलता है, गलतियाँ कहाँ होती हैं, और आदमी को दोष देने के बजाय उस कदम को ठीक करते हैं।","s4.k":"पूछताछ → डिस्पैच · स्टॉक · बिलिंग","s5.t":"फ़ोरकास्टिंग और मशीन लर्निंग","s5.d":"आपके अपने पुराने डेटा से बिक्री, माँग और कैश फ़्लो का अनुमान। आपके डेटा पर बने Python मॉडल से अंदाज़ा कि कौन से ग्राहक कम खरीद सकते हैं, कौन सा पेमेंट देर से आ सकता है, और क्या फिर से मँगवाना है।","s5.k":"टाइम सीरीज़ · प्रेडिक्शन मॉडल · Python","s6.t":"टेक्स्ट और रिव्यू एनालिसिस","s6.d":"Google रिव्यू, ग्राहकों की शिकायतें और फ़ीडबैक को साफ़ विषयों में बदलना: लोग किसकी तारीफ़ करते हैं, किसकी शिकायत करते हैं, और इसके पीछे कौन सा प्रोडक्ट या विभाग है।","s6.k":"सेंटिमेंट · विषय · NLP","p6":"प्लेट कटिंग का लेआउट CAD में हाथ से बनता है, और बचे टुकड़े जमा होते रहते हैं।","s7.t":"प्लेट कटिंग के लिए AI नेस्टिंग","s7.d":"लेज़र, प्लाज़्मा, गैस और CNC कटिंग के लिए। CAD में हर शीट पर सैकड़ों छोटे पार्ट हाथ से रखने के बजाय, AI टूल सबसे कम वेस्टेज वाला लेआउट ढूँढता है, और प्लेट स्टॉक व बचे टुकड़ों को व्यवस्थित रखता है ताकि वे काम आएँ।","s7.k":"लेज़र · प्लाज़्मा · गैस · CNC · नेस्टिंग · प्लेट इन्वेंटरी","nest.label":"प्लेट कटिंग","nest.h2":"वही प्लेट, वही 44 पार्ट। हाथ से एक घंटा, AI से कुछ सेकंड।","nest.intro":"लेज़र, प्लाज़्मा, गैस और CNC कटिंग में ज़्यादातर शॉप आज भी CAD में हर शीट पर पार्ट हाथ से रखती हैं, अक्सर एक बार में सैकड़ों। AI नेस्टिंग कुछ सेकंड में सैकड़ों लेआउट आज़माती है और सबसे कम स्क्रैप वाला चुनती है, और प्लेट स्टॉक व बचे टुकड़ों को व्यवस्थित रखती है।","nest.hand":"CAD में हाथ से","nest.ai":"AI नेस्टिंग","nest.parts":"प्लेट पर पार्ट","nest.used":"प्लेट का उपयोग","nest.scrap":"स्क्रैप","nest.hRun":"एक-एक पार्ट रखना, फ़िट करने के लिए खिसकाना…","nest.aRun":"आज़माए गए लेआउट: {n}","nest.hDone":"अगली प्लेट के लिए बचे: {n} पार्ट","nest.aDone":"{t} लेआउट में से सबसे अच्छा। बचे: {n}","nest.stampH":"≈ 1 घंटा","nest.stampA":"10 सेकंड","nest.barH":"हाथ से","nest.replay":"फिर से चलाएँ","nest.note":"2500 × 1250 mm प्लेट पर 44 उदाहरण पार्ट का चित्रण। असली बचत आपके पार्ट और मशीन पर निर्भर है।","nest.credB":"Anucool Industrial Aids Pvt Ltd में पहले से इस्तेमाल में।","nest.cred":"पार्ट अपने-आप नेस्ट होते हैं, और प्लेट व बचे टुकड़ों का हिसाब रहता है ताकि सही प्लेट पहले उठाई जाए।",
       "work.label":"काम","work.h2":"केस स्टडी: अपेक्षा अलॉयज़ इन LLP",
       "work.intro":"भोसरी MIDC का स्टील स्टॉकिस्ट, जो 500+ बिज़नेस को कार्बन, अलॉय और टूल स्टील साइज़ में काटकर देता है। यह मेरे परिवार का बिज़नेस है और मेरा पहला क्लाइंट।",
       "c1.tag":"डेटा एनालिसिस · प्रोसेस","c1.t":"हर बिल से पहले स्टॉक की जाँच","c1.bl":"पहले","c1.al":"अब",
@@ -941,7 +1017,7 @@ form .btn.sent{animation:press .5s var(--ease)}
       "nav.services":"सेवा","nav.work":"काम","nav.process":"कामाची पद्धत","nav.about":"ओळख","nav.contact":"संपर्क","nav.cta":"मोफत तपासणी",
       "hero.eyebrow":"पुणे · पिंपरी-चिंचवड · मुंबई · भारतभर",
       "hero.h1":"तुमच्या व्यवसायाचा डेटा कामाला लावा.",
-      "hero.lead":"रिपोर्ट आणि डॅशबोर्ड, फोरकास्टिंग, मशीन-लर्निंगने अंदाज आणि टेक्स्ट विश्लेषण, सोबत स्वच्छ डेटा, कमी हाताने एंट्री आणि नवीन चौकशी आणणारी वेबसाइट. तुमच्याच डेटावर, तुम्ही कोणतेही सॉफ्टवेअर वापरा: Tally, Busy, SAP, कस्टम ERP किंवा Excel.",
+      "hero.lead":"रिपोर्ट आणि डॅशबोर्ड, फोरकास्टिंग, मशीन-लर्निंगने अंदाज, टेक्स्ट विश्लेषण आणि प्लेट कटिंगसाठी AI नेस्टिंग, सोबत स्वच्छ डेटा, कमी हाताने एंट्री आणि नवीन चौकशी आणणारी वेबसाइट. तुमच्याच डेटावर, तुम्ही कोणतेही सॉफ्टवेअर वापरा: Tally, Busy, SAP, कस्टम ERP किंवा Excel.",
       "hero.cta1":"WhatsApp वर मोफत तपासणी बुक करा","hero.cta2":"अपेक्षा अलॉयजचे उदाहरण पाहा",
       "hero.note":"पुणे आणि न्यूयॉर्कमध्ये डेटा ॲनालिस्ट म्हणून 8 वर्षांचा अनुभव. 2015 पासून भोसरी MIDC मधील स्टील व्यवसायात भागीदार.",
       "demo.label":"तुमचा डेटा या प्रश्नांची उत्तरे देऊ शकतो","demo.sub":"या बिलासाठी स्टॉक आहे का?","tab.stock":"स्टॉक तपासणी","tab.rate":"दरांचा इतिहास","tab.party":"कमी खरेदी करणाऱ्या पार्ट्या","rate.q":"पार्टी A ला कोणता दर सांगू?","rate.date":"ऑर्डर तारीख","rate.rate":"दर (₹/kg)","rate.sugg":"सुचवलेला दर: ₹123–125/kg","rate.sub":"मागील तीन ऑर्डर आणि आजच्या खरेदी खर्चावर आधारित.","rate.cap":"उदाहरण डेटा, अपेक्षा अलॉयजमध्ये तयार होत असलेल्या दर शोधकातून.","party.q":"कोणते नियमित ग्राहक दूर जात आहेत?","party.p":"पार्टी","party.last":"आधी","party.now":"आता","party.chg":"बदल","party.flag":"3 पार्ट्यांची खरेदी 15% पेक्षा जास्त घटली आहे. या आठवड्यात फोन करणे योग्य ठरेल.","party.cap":"उदाहरण डेटा, मागील आणि या तिमाहीची खरेदी, टनमध्ये. हेच विश्लेषण तुमच्या स्वतःच्या विक्री रेकॉर्डवरही करता येते.","demo.item":"माल","demo.itemVal":"EN31 राउंड बार, Ø 80 mm",
@@ -954,7 +1030,7 @@ form .btn.sent{animation:press .5s var(--ease)}
       "s1.t":"सॉफ्टवेअरची साफसफाई आणि ऑटोमेशन","s1.d":"तुमच्याकडे आधीपासून असलेले सॉफ्टवेअर, अकाउंटिंग, ERP, बिलिंग किंवा Excel, एकत्र चालवणे. दुबार एंट्री काढून टाकणे, योग्य टप्प्यावर तपासणी लावणे, आणि जिथे सॉफ्टवेअर कमी पडते तिथे छोटी टूल्स बनवणे.",
       "s2.t":"डेटा विश्लेषण आणि रिपोर्ट","s2.d":"पार्टी आणि ग्रेडनुसार विक्री, दरांचा इतिहास, मार्जिन, हळू हलणारा स्टॉक, आणि कमी खरेदी करणाऱ्या पार्ट्या. स्पष्ट रिपोर्ट जे तुमची टीम कोणत्याही दिवशी पाहू शकते, फक्त महिनाअखेरीला नाही.",
       "s3.t":"वेबसाइट आणि AI सेल्स एजंट","s3.d":"तुमची उत्पादने, फोटो आणि WhatsApp कोटेशन बटण असलेली वेगवान वेबसाइट, इंग्रजी, हिंदी आणि मराठीत, जेणेकरून खरेदीदार तुम्हाला Google वर शोधू शकतील. सोबत एक AI फोन एजंट जो चौकशीचे कॉल घेतो आणि ते WhatsApp व ईमेलवर तुमच्यापर्यंत पोहोचवतो.","s3.k":"कॅटलॉग · WhatsApp · AI कॉल",
-      "s4.t":"प्रक्रिया सल्ला","s4.d":"ऑर्डर चौकशीपासून डिस्पॅचपर्यंत कसा जातो ते आपण पाहतो, चुका कुठे होतात ते शोधतो, आणि माणसाला दोष देण्याऐवजी ती पायरी सुधारतो.","s4.k":"चौकशी → डिस्पॅच · स्टॉक · बिलिंग","s5.t":"फोरकास्टिंग आणि मशीन लर्निंग","s5.d":"तुमच्याच जुन्या डेटावरून विक्री, मागणी आणि कॅश फ्लोचा अंदाज. तुमच्या डेटावर बनवलेल्या Python मॉडेलने अंदाज: कोणते ग्राहक खरेदी कमी करू शकतात, कोणते पेमेंट उशिरा येऊ शकते, आणि काय पुन्हा मागवायचे.","s5.k":"टाइम सीरीज · प्रेडिक्शन मॉडेल · Python","s6.t":"टेक्स्ट आणि रिव्ह्यू विश्लेषण","s6.d":"Google रिव्ह्यू, ग्राहकांच्या तक्रारी आणि फीडबॅकमधून स्पष्ट मुद्दे काढणे: लोक कशाचे कौतुक करतात, कशाची तक्रार करतात, आणि त्यामागे कोणते उत्पादन किंवा विभाग आहे.","s6.k":"सेंटिमेंट · विषय · NLP",
+      "s4.t":"प्रक्रिया सल्ला","s4.d":"ऑर्डर चौकशीपासून डिस्पॅचपर्यंत कसा जातो ते आपण पाहतो, चुका कुठे होतात ते शोधतो, आणि माणसाला दोष देण्याऐवजी ती पायरी सुधारतो.","s4.k":"चौकशी → डिस्पॅच · स्टॉक · बिलिंग","s5.t":"फोरकास्टिंग आणि मशीन लर्निंग","s5.d":"तुमच्याच जुन्या डेटावरून विक्री, मागणी आणि कॅश फ्लोचा अंदाज. तुमच्या डेटावर बनवलेल्या Python मॉडेलने अंदाज: कोणते ग्राहक खरेदी कमी करू शकतात, कोणते पेमेंट उशिरा येऊ शकते, आणि काय पुन्हा मागवायचे.","s5.k":"टाइम सीरीज · प्रेडिक्शन मॉडेल · Python","s6.t":"टेक्स्ट आणि रिव्ह्यू विश्लेषण","s6.d":"Google रिव्ह्यू, ग्राहकांच्या तक्रारी आणि फीडबॅकमधून स्पष्ट मुद्दे काढणे: लोक कशाचे कौतुक करतात, कशाची तक्रार करतात, आणि त्यामागे कोणते उत्पादन किंवा विभाग आहे.","s6.k":"सेंटिमेंट · विषय · NLP","p6":"प्लेट कटिंगचा लेआउट CAD मध्ये हाताने बनतो, आणि उरलेले तुकडे साठत राहतात.","s7.t":"प्लेट कटिंगसाठी AI नेस्टिंग","s7.d":"लेझर, प्लाझ्मा, गॅस आणि CNC कटिंगसाठी. CAD मध्ये प्रत्येक शीटवर शेकडो छोटे पार्ट हाताने मांडण्याऐवजी, AI टूल सर्वात कमी वेस्टेजचा लेआउट शोधते, आणि प्लेट स्टॉक व उरलेले तुकडे व्यवस्थित ठेवते जेणेकरून ते वापरले जातात.","s7.k":"लेझर · प्लाझ्मा · गॅस · CNC · नेस्टिंग · प्लेट इन्व्हेंटरी","nest.label":"प्लेट कटिंग","nest.h2":"तीच प्लेट, तेच 44 पार्ट. हाताने एक तास, AI ने काही सेकंद.","nest.intro":"लेझर, प्लाझ्मा, गॅस आणि CNC कटिंगमध्ये बहुतेक शॉप आजही CAD मध्ये प्रत्येक शीटवर पार्ट हाताने मांडतात, अनेकदा एकाच वेळी शेकडो. AI नेस्टिंग काही सेकंदांत शेकडो लेआउट तपासते आणि सर्वात कमी स्क्रॅपचा निवडते, आणि प्लेट स्टॉक व उरलेले तुकडे व्यवस्थित ठेवते.","nest.hand":"CAD मध्ये हाताने","nest.ai":"AI नेस्टिंग","nest.parts":"प्लेटवरील पार्ट","nest.used":"प्लेटचा वापर","nest.scrap":"स्क्रॅप","nest.hRun":"एक-एक पार्ट मांडणे, बसवण्यासाठी सरकवणे…","nest.aRun":"तपासलेले लेआउट: {n}","nest.hDone":"पुढच्या प्लेटसाठी उरलेले: {n} पार्ट","nest.aDone":"{t} लेआउटपैकी सर्वोत्तम. उरलेले: {n}","nest.stampH":"≈ 1 तास","nest.stampA":"10 सेकंद","nest.barH":"हाताने","nest.replay":"पुन्हा चालवा","nest.note":"2500 × 1250 mm प्लेटवर 44 उदाहरण पार्टचे चित्रण. खरी बचत तुमच्या पार्ट आणि मशीनवर अवलंबून आहे.","nest.credB":"Anucool Industrial Aids Pvt Ltd मध्ये आधीच वापरात.","nest.cred":"पार्ट आपोआप नेस्ट होतात, आणि प्लेट व उरलेल्या तुकड्यांचा हिशोब राहतो जेणेकरून योग्य प्लेट आधी उचलली जाते.",
       "work.label":"काम","work.h2":"केस स्टडी: अपेक्षा अलॉयज इन LLP",
       "work.intro":"भोसरी MIDC मधील स्टील स्टॉकिस्ट, जो 500+ व्यवसायांना कार्बन, अलॉय आणि टूल स्टील मापात कापून पुरवतो. हा माझ्या कुटुंबाचा व्यवसाय आहे आणि माझा पहिला क्लायंट.",
       "c1.tag":"डेटा विश्लेषण · प्रक्रिया","c1.t":"प्रत्येक बिलाआधी स्टॉक तपासणी","c1.bl":"आधी","c1.al":"आता",
@@ -999,6 +1075,7 @@ form .btn.sent{animation:press .5s var(--ease)}
       "wa.form":"नमस्कार हुसेन, आम्हाला मोफत तपासणी हवी आहे.","wa.issue":"अडचण"
     },
     en: {
+      "nest.hRun":"Placing parts one at a time, nudging them to fit…","nest.aRun":"Layouts tried: {n}","nest.hDone":"Left over for the next plate: {n} parts","nest.aDone":"Best of {t} layouts. Left over: {n}","nest.stampH":"≈ 1 hour","nest.stampA":"10 sec",
       "demo.ok":"Ready to invoice","demo.left":"Stock left after this bill: {n} kg","demo.block":"Blocked: short by {n} kg","demo.blockSub":"Bring in material or lower the quantity first.",
       "ag.speakA":"Agent speaking","ag.speakC":"Caller speaking",
       "stamp.ok":"Approved","stamp.bad":"Stopped","stamp.won":"Order won","story.flag":"Party A is down 43%. Call this week.","story.rev":"Orders won back (example)","story.party":"Party","story.qty":"tonnes","f.prevEmpty":"Type above and your message appears here.",
@@ -1518,6 +1595,201 @@ form .btn.sent{animation:press .5s var(--ease)}
 
   /* language changes */
   HG.hooks.push(function(){ splitH1(); if(lastOk !== null) setStamp(lastOk); preview(); draw(); });
+})();
+</script>
+
+<script>
+/* Plate nesting race: the same 44 example parts placed by hand in CAD vs by an AI search.
+   Both layouts are computed here, so the numbers shown are real for this example. */
+(function(){
+  var HG = window.HG; if(!HG) return;
+  var t = HG.t, root = document.getElementById("nest"); if(!root) return;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function(id){ return document.getElementById(id); };
+  var W = 2500, H = 1250;
+  /* example parts in mm, in the order they come off the drawings */
+  var P = [[600,300],[180,180],[420,250],[900,200],[250,250],[300,150],[150,150],[520,380],[180,180],[700,260],[240,120],[300,300],[150,150],[450,200],[360,220],[200,100],[600,300],[250,250],[160,90],[820,180],[300,150],[420,250],[200,100],[150,150],[380,300],[240,120],[500,160],[180,180],[260,200],[160,90],[350,140],[200,200],[120,120],[300,150],[220,140],[120,120],[260,200],[180,100],[400,180],[140,140],[320,160],[160,160],[280,110],[100,100]];
+  var N = P.length;
+
+  /* free-rectangle packer. mode "tl": first top-left spot, no rotation (how a person works through a drawing list).
+     mode "fit": best-short-side fit with rotation (the search's inner step). */
+  function pack(order, gap, mode){
+    var free = [{x:0,y:0,w:W,h:H}], out = [];
+    order.forEach(function(i){
+      var p = P[i], rw = p[0] + gap, rh = p[1] + gap, best = null;
+      free.forEach(function(f){
+        var opts = mode === "fit" ? [[rw,rh],[rh,rw]] : [[rw,rh]];
+        opts.forEach(function(o){
+          if(o[0] > f.w || o[1] > f.h) return;
+          if(mode === "fit"){
+            var ss = Math.min(f.w - o[0], f.h - o[1]), ls = Math.max(f.w - o[0], f.h - o[1]);
+            if(!best || ss < best.ss || (ss === best.ss && ls < best.ls)) best = {x:f.x, y:f.y, w:o[0], h:o[1], ss:ss, ls:ls};
+          } else if(!best || f.y < best.y || (f.y === best.y && f.x < best.x)) best = {x:f.x, y:f.y, w:o[0], h:o[1]};
+        });
+      });
+      if(!best) return;
+      out.push({i:i, x:best.x, y:best.y, w:best.w - gap, h:best.h - gap});
+      var b = best, nf = [];
+      free.forEach(function(f){
+        if(b.x >= f.x + f.w || b.x + b.w <= f.x || b.y >= f.y + f.h || b.y + b.h <= f.y){ nf.push(f); return; }
+        if(b.x > f.x) nf.push({x:f.x, y:f.y, w:b.x - f.x, h:f.h});
+        if(b.x + b.w < f.x + f.w) nf.push({x:b.x + b.w, y:f.y, w:f.x + f.w - b.x - b.w, h:f.h});
+        if(b.y > f.y) nf.push({x:f.x, y:f.y, w:f.w, h:b.y - f.y});
+        if(b.y + b.h < f.y + f.h) nf.push({x:f.x, y:b.y + b.h, w:f.w, h:f.y + f.h - b.y - b.h});
+      });
+      free = nf.filter(function(a, ai){ return !nf.some(function(c, ci){ return ci !== ai && a.x >= c.x && a.y >= c.y && a.x + a.w <= c.x + c.w && a.y + a.h <= c.y + c.h && (ci < ai || a.x !== c.x || a.y !== c.y || a.w !== c.w || a.h !== c.h); }); });
+    });
+    return out;
+  }
+  function used(l){ return l.reduce(function(s, p){ return s + p.w*p.h; }, 0) / (W*H); }
+
+  var idx = P.map(function(_, i){ return i; });
+  var hand = pack(idx, 30, "tl");
+
+  /* the AI side: a handful of sort rules, then hundreds of small reshuffles, keeping the best plate */
+  var seed = 7, rnd = function(){ seed = (seed*16807) % 2147483647; return seed/2147483647; };
+  var keys = [function(p){ return p[0]*p[1]; }, function(p){ return Math.max(p[0], p[1]); }, function(p){ return p[1]; }, function(p){ return p[0]; }, function(p){ return p[0] + p[1]; }];
+  var best = null, tries = 0, ghosts = [];
+  function consider(o){ var r = pack(o, 10, "fit"); tries++; if(tries % 11 === 1) ghosts.push(r); if(!best || used(r) > used(best.r)) best = {r:r, o:o}; }
+  keys.forEach(function(k){ consider(idx.slice().sort(function(a, b){ return k(P[b]) - k(P[a]); })); });
+  for(var n = 0; n < 300; n++){ var o = best.o.slice(); for(var s = 0; s < 3; s++){ var a = Math.floor(rnd()*N), b = Math.floor(rnd()*N), tmp = o[a]; o[a] = o[b]; o[b] = tmp; } consider(o); }
+  var ai = best.r.slice().sort(function(a, b){ return a.y - b.y || a.x - b.x; });
+  var R = { hN: hand.length, hU: used(hand), aN: ai.length, aU: used(ai), tries: tries };
+
+  /* timeline: the person takes ~an hour (shown fast), the AI ~10 seconds */
+  var HUMAN_SEC = 58*60 + 40, AI_SEC = 10, A_SEARCH = 2.4, A_PLACE = 1.2, A_T = A_SEARCH + A_PLACE;
+  var rethink = {4:1, 12:1, 21:1, 29:1}, sched = [], tc = 0.5;
+  hand.forEach(function(p, k){ var d = rethink[k] ? 1.0 : .36; sched.push({p:p, s:tc, e:tc + d, re:!!rethink[k]}); tc += d + .06; });
+  var H_T = tc;
+
+  var cvH = $("nh-c"), cvA = $("na-c"), stH = $("nh-stamp"), stA = $("na-stamp");
+  var t0 = null, raf = 0, running = false, played = false;
+
+  function css(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function ease(x){ x = clamp(x, 0, 1); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3)/2; }
+  function pct(v){ return Math.round(v*100) + "%"; }
+  function clock(sec){ sec = Math.round(sec); var h = Math.floor(sec/3600), m = Math.floor(sec/60) % 60, s2 = sec % 60; return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m + ":" + (s2 < 10 ? "0" : "") + s2; }
+
+  function fit(cv){
+    var dpr = Math.min(2, window.devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight;
+    if(cv.width !== Math.round(w*dpr) || cv.height !== Math.round(h*dpr)){ cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr); }
+    var ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var pad = Math.max(8, w*.03), sc = Math.min((w - 2*pad)/W, (h - 2*pad)/H);
+    return {ctx:ctx, w:w, h:h, sc:sc, ox:(w - W*sc)/2, oy:(h - H*sc)/2};
+  }
+  function rr(ctx, x, y, w, h, r){ r = Math.min(r, w/2, h/2); ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r); ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath(); }
+  function plate(g, C, hatch){
+    var c = g.ctx; c.clearRect(0, 0, g.w, g.h);
+    c.fillStyle = C.steel; c.strokeStyle = C.edge; c.lineWidth = 1;
+    c.fillRect(g.ox, g.oy, W*g.sc, H*g.sc); c.strokeRect(g.ox + .5, g.oy + .5, W*g.sc - 1, H*g.sc - 1);
+    if(hatch > 0){
+      c.save(); c.beginPath(); c.rect(g.ox, g.oy, W*g.sc, H*g.sc); c.clip();
+      c.globalAlpha = .55*hatch; c.strokeStyle = C.bad; c.lineWidth = 1;
+      for(var x = -H; x < W; x += 55){ c.beginPath(); c.moveTo(g.ox + x*g.sc, g.oy + H*g.sc); c.lineTo(g.ox + (x + H)*g.sc, g.oy); c.stroke(); }
+      c.restore();
+    }
+  }
+  function part(g, p, x, y, fill, stroke, alpha, scale){
+    var c = g.ctx, sc = g.sc, k = scale == null ? 1 : scale, w = p.w*k, h = p.h*k;
+    x += (p.w - w)/2; y += (p.h - h)/2;
+    c.globalAlpha = alpha == null ? 1 : alpha;
+    rr(c, g.ox + x*sc, g.oy + y*sc, w*sc, h*sc, 16*sc);
+    if(fill){ c.fillStyle = fill; c.fill(); }
+    c.strokeStyle = stroke; c.lineWidth = 1.2; c.stroke();
+    var m = Math.min(w, h);
+    if(fill && m >= 140){
+      c.fillStyle = fill === "none" ? "transparent" : g.hole;
+      var holes = w > 2.6*h ? [[.22,.5],[.78,.5]] : h > 2.6*w ? [[.5,.22],[.5,.78]] : [[.5,.5]];
+      holes.forEach(function(q){ c.beginPath(); c.arc(g.ox + (x + w*q[0])*sc, g.oy + (y + h*q[1])*sc, m*.17*sc, 0, 7); c.fill(); c.stroke(); });
+    }
+    c.globalAlpha = 1;
+  }
+  function colors(){ return { steel:css("--steel"), edge:css("--steel-edge"), pen:css("--pen"), penBg:css("--pen-bg"), red:css("--margin"), redBg:css("--bad-bg"), bad:css("--bad"), ink:css("--ink") }; }
+
+  function drawHand(e, C){
+    var g = fit(cvH); g.hole = C.steel;
+    var done = e >= H_T, hatch = done ? clamp((e - H_T)/.6, 0, 1) : 0;
+    plate(g, C, hatch);
+    var placed = 0;
+    sched.forEach(function(it){
+      var p = it.p;
+      if(e >= it.e){ part(g, p, p.x, p.y, C.redBg, C.red); placed++; return; }
+      if(e < it.s) return;
+      var k = (e - it.s)/(it.e - it.s), sx = p.x + 220, sy = -p.h - 80, x, y;
+      if(it.re){
+        var wx = clamp(p.x + 240, 0, W - p.w), wy = clamp(p.y + 120, 0, H - p.h);
+        if(k < .4){ var q = ease(k/.4); x = sx + (wx - sx)*q; y = sy + (wy - sy)*q; }
+        else if(k < .65){ x = wx; y = wy; }
+        else { var q2 = ease((k - .65)/.35); x = wx + (p.x - wx)*q2; y = wy + (p.y - wy)*q2; }
+        var c = g.ctx; c.save(); c.setLineDash([4, 3]); part(g, p, x, y, null, C.red, .9); c.restore();
+        part(g, p, x, y, C.redBg, C.red, .75);
+      } else {
+        var q3 = ease(k); x = sx + (p.x - sx)*q3; y = sy + (p.y - sy)*q3;
+        part(g, p, x, y, C.redBg, C.red, .9);
+      }
+      var cx = g.ox + (x + p.w/2)*g.sc, cy = g.oy + (y + p.h/2)*g.sc, c2 = g.ctx;
+      c2.strokeStyle = C.ink; c2.lineWidth = 1; c2.beginPath(); c2.moveTo(cx - 8, cy); c2.lineTo(cx + 8, cy); c2.moveTo(cx, cy - 8); c2.lineTo(cx, cy + 8); c2.stroke();
+    });
+    var sec = done ? HUMAN_SEC : Math.max(0, e - .5)/(H_T - .5)*HUMAN_SEC;
+    $("nh-clock").textContent = clock(sec);
+    var u = hand.slice(0, placed).reduce(function(s, p){ return s + p.w*p.h; }, 0)/(W*H);
+    $("nh-parts").textContent = placed + " / " + N;
+    $("nh-used").textContent = pct(u);
+    $("nh-scrap").textContent = done ? pct(1 - R.hU) : "–";
+    $("nh-status").textContent = done ? t("nest.hDone").replace("{n}", N - R.hN) : t("nest.hRun");
+    if(done && !stH.dataset.on){ stH.dataset.on = 1; stamp(stH, "nest.stampH"); bars(); }
+    return done && hatch >= 1;
+  }
+  function drawAI(e, C){
+    var g = fit(cvA); g.hole = C.steel;
+    var done = e >= A_T, hatch = done ? clamp((e - A_T)/.6, 0, 1) : 0;
+    plate(g, C, hatch);
+    if(e < A_SEARCH){
+      var gi = Math.min(ghosts.length - 1, Math.floor(e/A_SEARCH*ghosts.length));
+      ghosts[gi].forEach(function(p){ part(g, p, p.x, p.y, null, C.pen, .45); });
+      $("na-parts").textContent = "– / " + N; $("na-used").textContent = "–"; $("na-scrap").textContent = "–";
+      $("na-status").textContent = t("nest.aRun").replace("{n}", Math.round(e/A_SEARCH*R.tries));
+    } else {
+      var k = done ? ai.length : Math.floor((e - A_SEARCH)/A_PLACE*ai.length), frac = done ? 1 : ((e - A_SEARCH)/A_PLACE*ai.length) % 1;
+      ai.forEach(function(p, j){ if(j < k) part(g, p, p.x, p.y, C.penBg, C.pen); else if(j === k) part(g, p, p.x, p.y, C.penBg, C.pen, frac, .6 + .4*frac); });
+      var u = ai.slice(0, k).reduce(function(s, p){ return s + p.w*p.h; }, 0)/(W*H);
+      $("na-parts").textContent = Math.min(k, ai.length) + " / " + N; $("na-used").textContent = pct(u);
+      $("na-scrap").textContent = done ? pct(1 - R.aU) : "–";
+      $("na-status").textContent = done ? t("nest.aDone").replace("{t}", R.tries).replace("{n}", N - R.aN) : t("nest.aRun").replace("{n}", R.tries);
+    }
+    $("na-clock").textContent = clock(Math.min(e, A_T)/A_T*AI_SEC);
+    if(done && !stA.dataset.on){ stA.dataset.on = 1; stamp(stA, "nest.stampA"); }
+    return done && hatch >= 1;
+  }
+  function stamp(el, key){ el.textContent = t(key); if(reduce){ el.style.opacity = ".88"; return; } el.classList.remove("slam"); void el.offsetWidth; el.classList.add("slam"); }
+  function bars(){ $("nb-h").style.setProperty("--v", Math.round(R.hU*100)); $("nb-a").style.setProperty("--v", Math.round(R.aU*100)); }
+
+  function frame(now){
+    if(t0 === null) t0 = now;
+    var e = (now - t0)/1000, C = colors();
+    var a = drawAI(e, C), h = drawHand(e, C);
+    if(a && h){ running = false; return; }
+    raf = requestAnimationFrame(frame);
+  }
+  function play(){
+    cancelAnimationFrame(raf); t0 = null; running = true; played = true;
+    [stH, stA].forEach(function(el){ delete el.dataset.on; el.classList.remove("slam"); el.style.opacity = ""; });
+    $("nb-h").style.setProperty("--v", 0); $("nb-a").style.setProperty("--v", 0);
+    raf = requestAnimationFrame(frame);
+  }
+  function still(){ var C = colors(), big = 1e4; drawAI(big, C); drawHand(big, C); }
+
+  $("nest-replay").addEventListener("click", function(){ if(reduce) still(); else play(); });
+  if(reduce || !("IntersectionObserver" in window)){ still(); }
+  else {
+    still();
+    new IntersectionObserver(function(es){ if(es[0].isIntersecting && !played) play(); }, { threshold: .35 }).observe(root);
+  }
+  if("ResizeObserver" in window) new ResizeObserver(function(){ if(!running) still(); }).observe(cvA);
+  HG.hooks.push(function(){ if(!running) still(); else { stH.textContent = t("nest.stampH"); stA.textContent = t("nest.stampA"); } });
+  if(window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener && matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function(){ if(!running) still(); });
+  window.HG_NEST = R;
 })();
 </script>
 
